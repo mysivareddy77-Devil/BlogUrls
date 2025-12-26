@@ -1,0 +1,118 @@
+﻿@page
+@model AadhakilobackOffice.Pages.CategoriesBulkModel
+@{
+    ViewData["Title"] = "Manage Bulk Categories";
+    int editId = ViewData["EditCategoryId"] as int? ?? -1;
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg p-4">
+        <h2 class="mb-4 text-center">Manage Bulk Categories</h2>
+
+        <!-- Add Category Form -->
+        <form method="post" asp-page-handler="Add" class="mb-4">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <input type="text" name="Category" class="form-control" placeholder="Category Name" required />
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="ImageURL" class="form-control" placeholder="Image URL" required />
+                </div>
+                <div class="col-md-2">
+                    <input type="number" name="Priority" class="form-control" placeholder="Priority" required />
+                </div>
+                <div class="col-md-2 d-flex align-items-center">
+                    <div class="form-check">
+                        <input type="checkbox" name="isAvailable" value="true" class="form-check-input" id="isAvailable" />
+                        <label class="form-check-label" for="isAvailable">Available</label>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-success w-100">Add Category</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Categories Table -->
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Image</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th style="width: 150px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var cat in Model.CategoriesList)
+                {
+                    if (editId == cat.id)
+                    {
+                        <!-- Editable Row -->
+                        <form method="post" asp-page-handler="Update">
+                            <input type="hidden" name="Id" value="@cat.id" />
+                        <tr>
+                            <td>@cat.id</td>
+                            <td><input name="Category" class="form-control" value="@cat.Category" /></td>
+                            <td><input name="ImageURL" class="form-control" value="@cat.ImageURL" /></td>
+                            <td><input name="Priority" class="form-control" type="number" value="@cat.Priority" /></td>
+                            <td>
+                                <select name="isAvailable" class="form-select">
+                                    <option value="true" selected="@cat.isAvailable">Available</option>
+                                    <option value="false" selected="@(cat.isAvailable == false)">Unavailable</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                            </td>
+                        </tr>
+                        </form>
+                    }
+                    else
+                    {
+                        <!-- View Mode Row -->
+                        <tr>
+                            <td>@cat.id</td>
+                            <td>@cat.Category</td>
+                            <td>@cat.ImageURL</td>
+                            <td>@cat.Priority</td>
+                            <td>
+                                <span class="badge @(cat.isAvailable ? "bg-success" : "bg-secondary")">
+                                    @(cat.isAvailable ? "Available" : "Unavailable")
+                                </span>
+                            </td>
+                            <td>
+                                <form method="post" asp-page-handler="Edit" class="d-inline">
+                                    <input type="hidden" name="EditCategoryId" value="@cat.id" />
+                                    <button type="submit" class="btn btn-sm btn-warning">✏️</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        // Save scroll position before form submit
+        document.querySelectorAll("form").forEach(form => {
+            form.addEventListener("submit", () => {
+                localStorage.setItem("scrollY", window.scrollY);
+            });
+        });
+
+        // Restore scroll position after page load
+        window.addEventListener("load", () => {
+            const y = localStorage.getItem("scrollY");
+            if (y) {
+                window.scrollTo(0, parseInt(y));
+                localStorage.removeItem("scrollY");
+            }
+        });
+    </script>
+}
+

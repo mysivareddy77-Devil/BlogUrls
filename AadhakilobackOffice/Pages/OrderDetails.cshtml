@@ -1,0 +1,374 @@
+﻿@page
+@model AadhakiloBackOffice.Pages.OrderDetailsModel
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg p-4 bg-white rounded">     
+
+        <h2 class="mb-3 text-center">Order Details</h2>
+
+        <div class="d-flex justify-content-end mb-2">
+
+            @if (TempData["NotificationStatus"] != null)
+            {
+                <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+                    <div id="toastNotification" class="toast show align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                        <div class="d-flex">
+                            <div class="toast-body">
+                                @TempData["NotificationStatus"]
+                            </div>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <form method="post" asp-page-handler="SendNotification" id="notificationForm">
+                <input type="hidden" asp-for="OrderID" />
+                <div class="d-flex gap-3 mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" asp-for="IsEmailSent" />
+                        <label class="form-check-label">Email</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" asp-for="IsWhatsAppSent" />
+                        <label class="form-check-label">WhatsApp</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" asp-for="IsSMSSent" />
+                        <label class="form-check-label">SMS</label>
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary" id="sendBtn">
+                        <i class="bi bi-send-fill"></i> Send
+                    </button>
+                </div>
+            </form>
+
+
+        </div>
+
+        <!-- Order Summary -->
+        <div class="border p-3 rounded bg-light">
+            <h5 class="text-dark">Order Summary</h5>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th>Order ID</th>
+                        <td>@Model.getOrderDetails.OrdersDetails.OrderID</td>
+                    </tr>
+                    <tr>
+                        <th>Reference ID</th>
+                        <td>@Model.getOrderDetails.OrdersDetails.ReferenceID</td>
+                    </tr> 
+                    <tr>
+                        <th>Invoice ID</th>
+                        <td>@Model.getOrderDetails.InvoiceID</td>
+                    </tr>
+                    <tr>
+                        <th>Order Date</th>
+                        <td>@Model.getOrderDetails.OrdersDetails.OrderPlacedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    </tr>
+                    <tr>
+                        <th>Delivery Time</th>
+                        <td>@Model.getOrderDetails.OrdersDetails.DeliveryTime</td>
+                    </tr>
+                    <tr>
+                        <th>Payment Status</th>
+                        <td>
+                            <span class="fw-bold text-@(Model.PaymentStatus ? "success" : "danger")">
+                                @(Model.PaymentStatus ? "Paid" : "Unpaid")
+                            </span>
+                            <form method="post" asp-page-handler="CheckPaymentStatus" class="d-inline ms-2">
+                                <input type="hidden" name="OrderID" value="@Model.OrderID" />
+                                <button type="submit" class="btn btn-sm btn-primary">Check Payment</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Delivery Status</th>
+                        <td class="fw-bold text-@((Model.getOrderDetails.OrdersDetails.DeliveryStatus == "Order Placed" || Model.getOrderDetails.OrdersDetails.DeliveryStatus == "Order Delivered") ? "success" : "danger")">
+                            @Model.getOrderDetails.OrdersDetails.DeliveryStatus
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Update Delivery Status</th>
+                        <td>
+                            <form method="post" asp-page-handler="UpdateStatus">
+                                <input asp-for="OrderID" type="hidden" />
+                                <div class="input-group">
+                                    <select asp-for="NewStatus" class="form-select" required>
+                                        <option value="">-- Select Status --</option>
+                                        <option value="Order Placed">Order Placed</option>
+                                        <option value="Out for Delivery">Out for Delivery</option>
+                                        <option value="Order Delivered">Order Delivered</option>
+                                        <option value="Payment Failed">Payment Failed</option>
+                                        <option value="Cancelled">Cancelled</option>
+                                        <option value="Refund In Progress">Refund In Progress</option>
+                                        <option value="Refunded">Refunded</option>
+                                        <option value="Delivery Attempted, Unable to Reach Customer">Delivery Attempted, Unable to Reach Customer</option>
+                                        <option value="Unable to Reach Customer">Unable to Reach Customer</option>
+                                        <option value="Initial Payment Received – Order Placed">Initial Payment Received – Order Placed</option>
+                                        <option value="Order Delivered – Payment Pending">Order Delivered – Payment Pending</option>
+                                        <option value="Test Booking Done By IT">Test Booking Done By IT</option>                                 
+                                    </select>
+                                    <button type="submit" class="btn btn-primary">Update</button>
+                                </div>
+                            </form>
+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="border p-3 rounded mt-3 bg-light">
+            <h5 class="text-dark">Customer Details</h5>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th>Name</th>
+                        <td>@Model.getOrderDetails.OrdersDetails.UserName</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>@Model.getOrderDetails.OrdersDetails.Email</td>
+                    </tr>
+                    <tr>
+                        <th>Phone</th>
+                        <td>@Model.getOrderDetails.OrdersDetails.PhoneNumber</td>
+                    </tr>
+                    <tr>
+                        <th>Delivery Address</th>
+                        <td>@Model.getOrderDetails.OrdersDetails.SelectedAddress</td>
+                    </tr>
+                    <tr>
+                        <th>Latitude</th>
+                        <td>@Model.getOrderDetails.OrdersDetails.Latitude </td>
+                    </tr>
+                    <tr>
+                        <th>Longitude</th>
+                        <td>@Model.getOrderDetails.OrdersDetails.Longitude </td>
+                    </tr>
+                    <tr>
+                        <th>Source</th>
+                        <td>@Model.getOrderDetails.OrdersDetails.Source </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Ordered Products -->
+        <div class="border p-3 rounded mt-3 bg-light">
+            <h5 class="text-dark">Ordered Items</h5>
+            <table class="table table-striped">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th>Image</th>
+                        <th>Product</th>
+                        <th>Units</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.getOrderDetails.OrderProducts)
+                    {
+                        <tr>
+                            <td>
+                                <img src="@item.ImageURL" alt="Product Image" style="width: 60px; height: auto;" />
+                            </td>
+                            <td>@item.SubCategory</td>
+                            <td>@item.Units</td>
+                            <td>@item.Quantity</td>
+                            <td>₹@item.Price.ToString("0.00")</td>
+                            <td class="fw-bold text-success">₹@item.TotalPrice.ToString("0.00")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <!-- Add New Products Section -->
+            <div class="border p-3 rounded mt-4 bg-light">
+                <h5 class="text-dark">Add More Products</h5>
+
+                <form method="post" asp-page-handler="AddProducts" id="addProductsForm">
+                    <input type="hidden" asp-for="OrderID" />
+
+                    <div id="productList">
+                        @for (int i = 0; i < Model.BookingProducts.Count; i++)
+                        {
+                            <div class="row g-3 align-items-end mb-3 product-row border rounded p-3">
+                                <div class="col-md-3">
+                                    <label class="form-label">Subcategory</label>
+                                    <input asp-for="BookingProducts[@i].SubCategory" class="form-control" placeholder="e.g., Tomato" required />
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Units</label>
+                                    <input asp-for="BookingProducts[@i].Units" type="number" min="1" class="form-control" placeholder="1" required />
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Quantity</label>
+                                    <input asp-for="BookingProducts[@i].Quantity" class="form-control" placeholder="e.g., 1 kg" required />
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Price (₹)</label>
+                                    <input asp-for="BookingProducts[@i].Price" type="number" step="0.01" min="0" class="form-control" placeholder="e.g., 40.00" required />
+                                </div>
+                                <div class="col-md-1 text-center">
+                                    <button type="button" class="btn btn-danger mt-4 remove-product">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="button" id="addMoreBtn" class="btn btn-outline-primary">
+                            <i class="bi bi-plus-circle"></i> Add More
+                        </button>
+
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-save2"></i> Save Products
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Pricing Summary -->
+        <div class="border p-3 rounded mt-3 bg-light">
+            <h5 class="text-dark">Payment Summary</h5>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th>Item Amount</th>
+                        <td>₹@Model.getOrderDetails.OrdersDetails.ItemAmount.ToString("0.00")</td>
+                    </tr>
+                    <tr>
+                        <th>Handling Fee</th>
+                        <td>₹@Model.getOrderDetails.OrdersDetails.HandlingFee.ToString("0.00")</td>
+                    </tr>
+                    <tr>
+                        <th>Delivery Fee</th>
+                        <td>₹@Model.getOrderDetails.OrdersDetails.DeliveryFee.ToString("0.00")</td>
+                    </tr>
+                    <tr>
+                        <th>CGST</th>
+                        <td>₹@Model.getOrderDetails.OrdersDetails.CGST.ToString("0.00")</td>
+                    </tr>
+                    <tr>
+                        <th>SGST</th>
+                        <td>₹@Model.getOrderDetails.OrdersDetails.SGST.ToString("0.00")</td>
+                    </tr>
+                    <tr>
+                        <th>Discount</th>
+                        <td>₹@Model.getOrderDetails.OrdersDetails.Discount.ToString("0.00")</td>
+                    </tr>
+                    <tr class="table-success">
+                        <th>Total Amount</th>
+                        <td class="fw-bold">₹@Model.getOrderDetails.OrdersDetails.TotalAmount.ToString("0.00")</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Order Notes Section -->
+        @if (Model.ExistingNotes != null && Model.ExistingNotes.Any())
+        {
+            <div class="border p-3 rounded mt-3 bg-light">
+                <h5 class="text-dark">Notes</h5>
+
+                <div class="row g-3">
+                    @foreach (var note in Model.ExistingNotes)
+                    {
+                        <div class="col-md-6">
+                            <div class="card shadow-sm h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="badge bg-primary">@note.AgentName</span>
+                                        <small class="text-muted">@note.DateTime.ToString("yyyy-MM-dd HH:mm")</small>
+                                    </div>
+                                    <p class="card-text">@note.Notes</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+
+
+        <div class="border p-3 rounded mt-3 bg-light">
+            <h5 class="text-dark">Add Notes</h5>
+
+            <form method="post" asp-page-handler="SaveNote">
+                <input type="hidden" asp-for="OrderID" />
+                <div class="mb-3">
+                    <label for="NoteContent" class="form-label">Note</label>
+                    <textarea class="form-control" id="NoteContent" name="NoteContent" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-save2"></i> Save Note
+                </button>
+            </form>
+        </div>
+
+
+    </div>
+</div>
+<script>
+    document.getElementById("notificationForm").addEventListener("submit", function () {
+        const sendBtn = document.getElementById("sendBtn");
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Sending...`;
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const productList = document.getElementById("productList");
+        const addMoreBtn = document.getElementById("addMoreBtn");
+
+        addMoreBtn.addEventListener("click", function () {
+            const index = productList.querySelectorAll(".product-row").length;
+            const newRow = document.createElement("div");
+            newRow.classList.add("row", "g-3", "align-items-end", "mb-3", "product-row", "border", "rounded", "p-3");
+
+            newRow.innerHTML = `
+                <div class="col-md-3">
+                    <label class="form-label">Subcategory</label>
+                    <input name="BookingProducts[${index}].SubCategory" class="form-control" placeholder="e.g., Tomato" required />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Units</label>
+                    <input name="BookingProducts[${index}].Units" type="number" min="1" class="form-control" placeholder="1" required />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Quantity</label>
+                    <input name="BookingProducts[${index}].Quantity" class="form-control" placeholder="e.g., 1 kg" required />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Price (₹)</label>
+                    <input name="BookingProducts[${index}].Price" type="number" step="0.01" min="0" class="form-control" placeholder="e.g., 40.00" required />
+                </div>
+                <div class="col-md-1 text-center">
+                    <button type="button" class="btn btn-danger mt-4 remove-product">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            `;
+            productList.appendChild(newRow);
+        });
+
+        // Remove a product row
+        document.addEventListener("click", function (e) {
+            if (e.target.closest(".remove-product")) {
+                e.target.closest(".product-row").remove();
+            }
+        });
+    });
+</script>

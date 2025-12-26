@@ -1,0 +1,100 @@
+﻿@page
+@model AadhakiloBackOffice.Pages.UsersModel
+@{
+    ViewData["Title"] = "Users List";
+}
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h2 class="mb-4 text-center text">Users List</h2>
+
+        @if (Model.usersList != null && Model.usersList.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-striped" id="usersTable">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th></th> <!-- For S.No, no input filter needed -->
+                            <th><input type="text" class="form-control form-control-sm" placeholder="Search ID" onkeyup="filterTable(1)"></th>
+                            <th><input type="text" class="form-control form-control-sm" placeholder="Search User" onkeyup="filterTable(2)"></th>
+                            <th><input type="text" class="form-control form-control-sm" placeholder="Search Email" onkeyup="filterTable(3)"></th>
+                            <th><input type="text" class="form-control form-control-sm" placeholder="Search Phone" onkeyup="filterTable(4)"></th>
+                            <th><input type="text" class="form-control form-control-sm" placeholder="Search Device" onkeyup="filterTable(5)"></th>
+                            <th><input type="text" class="form-control form-control-sm" placeholder="Search Date" onkeyup="filterTable(6)"></th>
+                        </tr>
+                        <tr>
+                            <th>S.No</th>
+                            <th>ID</th>
+                            <th>User Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Device Type</th>
+                            <th>Created On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int sno = 1;
+                            foreach (var user in Model.usersList)
+                            {
+                                <tr>
+                                    <td>@sno</td>
+                                    <td>@user.Id</td>
+                                    <td>@user.UserName</td>
+                                    <td>@user.Email</td>
+                                    <td>@user.PhoneNumber</td>
+                                    <td>@user.DeviceType</td>
+                                    <td>@user.created_on.ToString("dd-MM-yyyy hh:mm tt")</td>
+                                </tr>
+                                sno++;
+                            }
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info text-center">
+                No users found.
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function filterTable() {
+            const table = document.getElementById("usersTable");
+            const rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+            const inputs = document.querySelectorAll("thead input");
+
+            for (let i = 0; i < rows.length; i++) {
+                let match = true;
+
+                for (let j = 0; j < inputs.length; j++) {
+                    const filter = inputs[j].value.toLowerCase();
+                    const cell = rows[i].getElementsByTagName("td")[j + 1]; // +1 to skip S.No column
+
+                    if (cell && filter && !cell.textContent.toLowerCase().includes(filter)) {
+                        match = false;
+                        break;
+                    }
+                }
+
+                rows[i].style.display = match ? "" : "none";
+            }
+        }
+
+        // Attach single function to all inputs
+        window.onload = function () {
+            const inputs = document.querySelectorAll("thead input");
+            inputs.forEach(input => {
+                input.addEventListener("keyup", filterTable);
+            });
+        };
+    </script>
+}
+
+

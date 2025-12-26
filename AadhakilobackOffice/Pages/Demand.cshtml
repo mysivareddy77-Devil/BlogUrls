@@ -1,0 +1,43 @@
+﻿@page
+@model AadhakiloBackOffice.Pages.DemandModel
+@{
+    ViewData["Title"] = "Daily Demand Report";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3 text-center">Daily Demand Report</h2>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert alert-warning text-center">@Model.Message</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped text-center">
+                <thead class="table-success">
+                    <tr>
+                        <th>Demand ID</th>
+                        <th class="text-start">SubCategory</th>
+                        <th>Total Units</th>
+                        <th>Quantity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var demand in Model.dailyDemands)
+                    {
+                        <tr>
+                            <td>@demand.DemandID</td>
+                            <td class="text-start">
+                                <img src="@demand.ImageUrl" alt="@demand.SubCategory" style="width:50px;height:50px;object-fit:cover;border-radius:5px;" />
+                                <span class="ms-2">@demand.SubCategory</span>
+                            </td>
+                            <td>@demand.TotalUnits</td>
+                            <td>@demand.QuantityType</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

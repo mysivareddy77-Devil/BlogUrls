@@ -1,0 +1,82 @@
+﻿@page
+@model AadhakilobackOffice.Pages.UpdateNetPriceModel
+@{
+    ViewData["Title"] = "Update Net Price";
+}
+
+<h2 class="mb-4 text-success fw-bold text-center">Update Booking Product Net Price</h2>
+
+<!-- Important: using form tag helper -->
+<form method="post">
+    <table class="table table-bordered table-striped align-middle text-center">
+        <thead class="table-success">
+            <tr>
+                <th>Id</th>
+                <th>BookingID</th>
+                <th>SubCategory</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total Price</th>
+                <th>Net Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.getBookingProducts)
+            {
+                <tr id="row-@item.Id">
+                    <td>@item.Id</td>
+                    <td>@item.BookingID</td>
+                    <td>@item.SubCategory</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Price.ToString("0.00")</td>
+                    <td>@item.TotalPrice.ToString("0.00")</td>
+                    <td>
+                        <input type="text"
+                               name="NetPrice_@item.Id"
+                               value="@(item.NetPrice.HasValue ? item.NetPrice.Value.ToString("0.00") : "")"
+                               class="form-control text-center"
+                               id="netprice-@item.Id"
+                               readonly />
+                    </td>
+                    <td class="d-flex justify-content-center gap-2">
+                        <!-- Pencil icon button -->
+                        <button type="button"
+                                class="btn btn-sm btn-outline-secondary rounded-circle shadow-sm"
+                                title="Edit Net Price"
+                                id="pencil-btn-@item.Id"
+                                onclick="enableEdit(@item.Id)">
+                            <i class="bi bi-pencil-fill"></i>
+                        </button>
+
+                        <!-- Update button -->
+                        <button type="submit"
+                                class="btn btn-sm btn-success shadow-sm d-none"
+                                id="update-btn-@item.Id"
+                                asp-page-handler="Update"
+                                name="id" value="@item.Id"
+                                title="Save Changes">
+                            <i class="bi bi-check-circle-fill"></i> Update
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</form>
+
+@section Scripts {
+    <script>
+        function enableEdit(id) {
+            // Enable input
+            document.getElementById("netprice-" + id).removeAttribute("readonly");
+
+            // Hide pencil
+            document.getElementById("pencil-btn-" + id).classList.add("d-none");
+
+            // Show update
+            document.getElementById("update-btn-" + id).classList.remove("d-none");
+        }
+
+    </script>
+}

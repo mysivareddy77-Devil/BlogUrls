@@ -1,0 +1,81 @@
+﻿@page
+@model AadhakiloBackOffice.Pages.WhatsappInboxModel
+@{
+    ViewData["Title"] = "WhatsApp Inbox";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg p-4">
+        <h2 class="mb-4 text-center">📨 WhatsApp Inbox</h2>
+
+        @if (Model.whatsappInboxMessages.Count == 0)
+        {
+            <div class="alert alert-info text-center">No messages found.</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Message</th>
+                            <th>Type</th>
+                            <th>Direction</th>
+                            <th>Status</th>
+                            <th>Time</th>
+                            <th class="text-center">Replied</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var msg in Model.whatsappInboxMessages)
+                        {
+                            <tr>
+                                <td>@msg.from_number</td>
+                                <td>@msg.to_number</td>
+                                <td style="white-space: pre-wrap; word-break: break-word;">@msg.message_body</td>
+                                <td>
+                                    <span class="badge bg-primary">@msg.message_type</span>
+                                </td>
+                                <td>
+                                    @if (msg.direction == "inbound")
+                                    {
+                                        <span class="badge bg-success">Inbound</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">Outbound</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(msg.delivery_status))
+                                    {
+                                        <span class="badge bg-purple text-light" style="background-color: #6f42c1;">@msg.delivery_status</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Pending</span>
+                                    }
+                                </td>
+                                <td class="text-muted" style="font-size: 0.9rem;">
+                                    @msg.timestamp?.ToLocalTime().ToString("dd MMM yyyy hh:mm tt")
+                                </td>
+                                <td class="text-center">
+                                    @if (msg.replied == true)
+                                    {
+                                        <span class="text-success fs-5">✔</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">—</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,99 @@
+﻿@page
+@model AadhakilobackOffice.Pages.PincodesBulkModel
+@{
+    ViewData["Title"] = "Bulk Operated Pincodes";
+}
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h2 class="mb-4 text-center">Bulk Operated Pincodes</h2>
+        <form method="post" class="mb-4">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-6">
+                    <label asp-for="NewPincode" class="form-label">Enter Pincode</label>
+                    <input asp-for="NewPincode" placeholder="enter pincode eg:500008" class="form-control" required />
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check mt-4">
+                        <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+                        <label asp-for="IsActive" class="form-check-label">Active</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-success">Add Pincode</button>
+                </div>
+            </div>
+        </form>
+
+
+        @if (Model.OperatedPinCodesList != null && Model.OperatedPinCodesList.Any())
+        {
+            <table class="table table-bordered table-hover table-striped">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>
+                            ID <br />
+                            <input type="text" class="form-control form-control-sm" placeholder="Search ID" onkeyup="filterTable()" id="searchId" />
+                        </th>
+                        <th>
+                            Allowed Pin Code <br />
+                            <input type="text" class="form-control form-control-sm" placeholder="Search Pincode" onkeyup="filterTable()" id="searchPincode" />
+                        </th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var pin in Model.OperatedPinCodesList)
+                    {
+                        <tr>
+                            <td>@pin.id</td>
+                            <td>@pin.AllowedPinCodes</td>
+                            <td>
+                                <form method="post" asp-page-handler="UpdateStatus">
+                                    <input type="hidden" name="PincodeId" value="@pin.id" />
+                                    <input type="hidden" name="AllowedPinCodes" value="@pin.AllowedPinCodes" />
+
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" role="switch"
+                                               name="IsActive" value="true"
+                                               id="toggle-@pin.id"
+                                               onchange="this.form.submit()" @(pin.isActive ? "checked" : "") />
+                                        <label class="form-check-label" for="toggle-@pin.id">
+                                            @(pin.isActive ? "Active" : "Inactive")
+                                        </label>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="alert alert-info text-center">
+                No pincodes found.
+            </div>
+        }
+    </div>
+</div>
+<script>
+    function filterTable() {
+        var inputId = document.getElementById("searchId").value.toLowerCase();
+        var inputPin = document.getElementById("searchPincode").value.toLowerCase();
+        var table = document.querySelector("table");
+        var rows = table.querySelectorAll("tbody tr");
+
+        rows.forEach(function (row) {
+            var id = row.cells[0].textContent.trim().toLowerCase();
+            var pin = row.cells[1].textContent.trim().toLowerCase();
+
+            if (id.includes(inputId) && pin.includes(inputPin)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    }
+</script>

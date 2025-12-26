@@ -1,0 +1,209 @@
+﻿@page
+
+@model AadhakiloBackOffice.Pages.IndexModel
+@{
+    ViewData["Title"] = "Our Orders";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4 bg-white rounded">
+        <h2 class="mb-3 text-center">Our Orders</h2>
+
+        <form method="post">
+            <div class="d-flex flex-wrap justify-content-center align-items-end gap-3">
+                <div class="input-group">
+                    <label for="fromDate" class="input-group-text fw-bold">From</label>
+                    <input type="date" id="fromDate" name="FromDate" class="form-control border-success shadow-sm" value="@Model.FromDate.ToString("yyyy-MM-dd")" required />
+                </div>
+                <div class="input-group">
+                    <label for="toDate" class="input-group-text fw-bold">To</label>
+                    <input type="date" id="toDate" name="ToDate" class="form-control border-success shadow-sm" value="@Model.ToDate.ToString("yyyy-MM-dd")" required />
+                </div>
+                <div class="input-group">
+                    <label for="deliveryStatus" class="input-group-text fw-bold">Status</label>
+                    <select name="DeliveryStatus" id="deliveryStatus" class="form-select border-success shadow-sm">
+                        <option value="">-- All --</option>
+
+                        @if (Model.DeliveryStatus == "Order Placed")
+                        {
+                            <option value="Order Placed" selected>Order Placed</option>
+                        }
+                        else
+                        {
+                            <option value="Order Placed">Order Placed</option>
+                        }
+
+                        @if (Model.DeliveryStatus == "Order Delivered")
+                        {
+                            <option value="Order Delivered" selected>Order Delivered</option>
+                        }
+                        else
+                        {
+                            <option value="Order Delivered">Order Delivered</option>
+                        }
+
+                        @if (Model.DeliveryStatus == "Payment Failed")
+                        {
+                            <option value="Payment Failed" selected>Payment Failed</option>
+                        }
+                        else
+                        {
+                            <option value="Payment Failed">Payment Failed</option>
+                        } 
+
+                        @if (Model.DeliveryStatus == "Payment Intiated")
+                        {
+                            <option value="Payment Intiated" selected>Payment Intiated</option>
+                        }
+                        else
+                        {
+                            <option value="Payment Intiated">Payment Intiated</option>
+                        }
+
+                        @if (Model.DeliveryStatus == "Refunded")
+                        {
+                            <option value="Refunded" selected>Refunded</option>
+                        }
+                        else
+                        {
+                            <option value="Refunded">Refunded</option>
+                        }
+
+                        @if (Model.DeliveryStatus == "Refund In Progress")
+                        {
+                            <option value="Refund In Progress" selected>Refund In Progress</option>
+
+                        }
+                        else
+                        {
+                            <option value="Refund In Progress">Refund In Progress</option>
+                        }
+
+                        @if (Model.DeliveryStatus == "Cancelled")
+                        {
+                           <option value="Cancelled" selected>Cancelled</option>
+                        }
+                        else
+                        {
+                            <option value="Cancelled">Cancelled</option>
+                        }
+                        
+                        @if (Model.DeliveryStatus == "Delivery Attempted, Unable to Reach Customer")
+                        {
+                            <option value="Delivery Attempted, Unable to Reach Customer" selected>Delivery Attempted, Unable to Reach Customer</option>
+                        }
+                        else
+                        {
+                            <option value="Delivery Attempted, Unable to Reach Customer">Delivery Attempted, Unable to Reach Customer</option>
+                        }
+
+                        @if (Model.DeliveryStatus == "Unable to Reach Customer")
+                        {
+                            <option value="Unable to Reach Customer" selected>Unable to Reach Customer</option>
+                        }
+                        else
+                        {
+                            <option value="Unable to Reach Customer">Unable to Reach Customer</option>
+                        }
+
+                        @if (Model.DeliveryStatus == "Initial Payment Received – Order Placed")
+                        {
+                            <option value="Initial Payment Received – Order Placed" selected>Initial Payment Received – Order Placed</option>
+                        }
+                        else
+                        {
+                            <option value="Initial Payment Received – Order Placed">Initial Payment Received – Order Placed</option>
+                        }
+
+                        @if (Model.DeliveryStatus == "Order Delivered – Payment Pending")
+                        {
+                            <option value="Order Delivered – Payment Pending" selected>Order Delivered – Payment Pending</option>
+                        }
+                        else
+                        {
+                            <option value="Order Delivered – Payment Pending">Order Delivered – Payment Pending</option>
+                        }
+
+                        @if (Model.DeliveryStatus == "Test Booking Done By IT")
+                        {
+                            <option value="Test Booking Done By IT" selected>Test Booking Done By IT</option>
+                        }
+                        else
+                        {
+                            <option value="Test Booking Done By IT">Test Booking Done By IT</option>
+                        }
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success fw-bold shadow px-4">Submit</button>
+            </div>
+        </form>
+
+        @if (Model.getOrders != null && Model.getOrders.Any())
+        {
+            <div class="table-responsive mt-4">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-success">
+                        <tr>
+                            <th>S.No</th>
+                            <th>Order ID</th>
+                            <th>Order PlacedAt</th>
+                            <th>User Name</th>
+                            <th>Email</th>
+                            <th>Phone Number</th>
+                            <th>Total Amount</th>
+                            <th>Selected Address</th>
+                            <th>Delivery Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.getOrders.Count; i++)
+                        {
+                            var item = Model.getOrders[i];
+                            <tr id="row-@item.OrderID">
+                                <td>@(i + 1)</td> <!-- S.No column -->
+                                <td>
+                                    <a href="/orderdetails?orderid=@item.OrderID" target="_blank">
+                                        @item.OrderID
+                                    </a>
+                                </td>
+                                <td>
+                                    <span id="supplier-@item.OrderID">@item.OrderPlacedAt</span>
+                                    <input type="text" class="form-control d-none" id="supplier-edit-@item.OrderID" value="@item.OrderPlacedAt">
+                                </td>
+                                <td>
+                                    <span id="item-@item.OrderID">@item.UserName</span>
+                                    <input type="text" class="form-control d-none" id="item-edit-@item.OrderID" value="@item.UserName">
+                                </td>
+                                <td>
+                                    <span id="demand-@item.OrderID">@item.Email</span>
+                                    <input type="number" class="form-control d-none" id="demand-edit-@item.OrderID" value="@item.Email">
+                                </td>
+                                <td>
+                                    <span id="demandUnit-@item.OrderID">@item.PhoneNumber</span>
+                                    <input type="text" class="form-control d-none" id="demandUnit-edit-@item.OrderID" value="@item.PhoneNumber">
+                                </td>
+                                <td>
+                                    <span id="procure-@item.OrderID">@item.TotalAmount.ToString("C", new System.Globalization.CultureInfo("hi-IN"))</span>
+                                    <input type="number" class="form-control d-none" id="procure-edit-@item.OrderID" value="@item.TotalAmount">
+                                </td>
+                                <td>
+                                    <span id="procureUnit-@item.OrderID">@item.SelectedAddress</span>
+                                    <input type="text" class="form-control d-none" id="procureUnit-edit-@item.OrderID" value="@item.SelectedAddress">
+                                </td>
+                                <td>
+                                    <span id="procurePrice-@item.OrderID">@item.DeliveryStatus</span>
+                                    <input type="number" class="form-control d-none" id="procurePrice-edit-@item.OrderID" value="@item.DeliveryStatus">
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        }
+        else if (Model.getOrders != null)
+        {
+            <div class="alert alert-warning text-center mt-4">No records found for the selected date range.</div>
+        }
+    </div>
+</div>

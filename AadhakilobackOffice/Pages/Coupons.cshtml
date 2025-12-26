@@ -1,0 +1,224 @@
+﻿@page
+@model AadhakiloBackOffice.Pages.CouponsModel
+@{
+    ViewData["Title"] = "Coupons";
+}
+
+<div class="container mt-5">
+    <div class="card shadow p-4 rounded bg-white">
+        <h2 class="text-center text-success mb-4">Add Coupon</h2>
+
+        <!-- Add Coupon Form -->
+        <form method="post" asp-page-handler="AddCoupon" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Coupon Type</label>
+                <select asp-for="NewCoupon.CouponType" class="form-select" required>
+                    <option value="Specific" selected>Specific</option>
+                    <option value="General">General</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Code</label>
+                <input asp-for="NewCoupon.Code" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Discount Amount</label>
+                <input asp-for="NewCoupon.DiscountAmount" class="form-control" type="number" step="0.01" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Discount %</label>
+                <input asp-for="NewCoupon.DiscountPercentage" class="form-control" type="number" step="0.01" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Is Percentage?</label><br />
+                <input asp-for="NewCoupon.IsPercentage" class="form-check-input" type="checkbox" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Expiry Date</label>
+                <input asp-for="NewCoupon.ExpiryDate" class="form-control" type="date" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Email</label>
+                <input asp-for="NewCoupon.Email" class="form-control" type="email" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Phone</label>
+                <input asp-for="NewCoupon.PhoneNumber" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Item Min Amount</label>
+                <input asp-for="NewCoupon.ItemMinAmount" class="form-control" type="number" step="0.01" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Item Max Amount</label>
+                <input asp-for="NewCoupon.ItemMaxAmount" class="form-control" type="number" step="0.01" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Total Min Amount</label>
+                <input asp-for="NewCoupon.TotalMinAmount" class="form-control" type="number" step="0.01" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Total Max Amount</label>
+                <input asp-for="NewCoupon.TotalMaxAmount" class="form-control" type="number" step="0.01" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Is Active?</label><br />
+                <input asp-for="NewCoupon.IsActive" class="form-check-input" type="checkbox" />
+            </div>
+
+            <div class="col-12 text-end">
+                <button type="submit" class="btn btn-success">Save Coupon</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card shadow p-4 rounded bg-white mt-4">
+        <h2 class="text-center text-success mb-4">Coupons List</h2>
+
+        @if (Model.CouponsList != null && Model.CouponsList.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped text-center align-middle">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Id</th>
+                            <th>CouponType</th>
+                            <th>Code</th>
+                            <th>Discount Amount</th>
+                            <th>Discount %</th>
+                            <th>Is %</th>
+                            <th>Expiry Date</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Item Min</th>
+                            <th>Item Max</th>
+                            <th>Total Min</th>
+                            <th>Total Max</th>
+                            <th>Active</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model.CouponsList)
+                        {
+                            <tr id="row-@c.Id">
+                                <form method="post" asp-page-handler="UpdateCoupon">
+                                    <input type="hidden" name="UpdatedCoupon.Id" value="@c.Id" />
+
+                                <td>@c.Id</td>
+                                <td class="field-CouponType">
+                                    <span>@c.CouponType</span>
+                                    <input name="UpdatedCoupon.CouponType" class="form-control form-control-sm d-none"
+                                           value="@c.CouponType" />
+                                </td>
+                                <td class="field-Code">
+                                    <span>@c.Code</span>
+                                    <input name="UpdatedCoupon.Code" class="form-control form-control-sm d-none"
+                                           value="@c.Code" />
+                                </td>
+                                <td class="field-DiscountAmount">
+                                    <span>@c.DiscountAmount</span>
+                                    <input name="UpdatedCoupon.DiscountAmount" class="form-control form-control-sm d-none"
+                                           type="number" step="0.01" value="@c.DiscountAmount" />
+                                </td>
+                                <td class="field-DiscountPercentage">
+                                    <span>@c.DiscountPercentage</span>
+                                    <input name="UpdatedCoupon.DiscountPercentage" class="form-control form-control-sm d-none"
+                                           type="number" step="0.01" value="@c.DiscountPercentage" />
+                                </td>
+                                <td class="field-IsPercentage">
+                                    <span>@(c.IsPercentage ? "Yes" : "No")</span>
+                                    <input type="checkbox" name="UpdatedCoupon.IsPercentage"
+                                           class="form-check-input d-none"
+                                           value="true" @(c.IsPercentage ? "checked" : "") />
+                                    <input type="hidden" name="UpdatedCoupon.IsPercentage" value="false" />
+                                </td>
+                                <td class="field-ExpiryDate">
+                                    <span>@c.ExpiryDate?.ToString("yyyy-MM-dd")</span>
+                                    <input name="UpdatedCoupon.ExpiryDate" type="date"
+                                           class="form-control form-control-sm d-none"
+                                           value="@c.ExpiryDate?.ToString("yyyy-MM-dd")" />
+                                </td>
+                                <td class="field-Email">
+                                    <span>@c.Email</span>
+                                    <input name="UpdatedCoupon.Email" class="form-control form-control-sm d-none"
+                                           type="email" value="@c.Email" />
+                                </td>
+                                <td class="field-Phone">
+                                    <span>@c.PhoneNumber</span>
+                                    <input name="UpdatedCoupon.PhoneNumber" class="form-control form-control-sm d-none"
+                                           value="@c.PhoneNumber" />
+                                </td>
+                                <td class="field-ItemMin">
+                                    <span>@c.ItemMinAmount</span>
+                                    <input name="UpdatedCoupon.ItemMinAmount" class="form-control form-control-sm d-none"
+                                           type="number" step="0.01" value="@c.ItemMinAmount" />
+                                </td>
+                                <td class="field-ItemMax">
+                                    <span>@c.ItemMaxAmount</span>
+                                    <input name="UpdatedCoupon.ItemMaxAmount" class="form-control form-control-sm d-none"
+                                           type="number" step="0.01" value="@c.ItemMaxAmount" />
+                                </td>
+                                <td class="field-TotalMin">
+                                    <span>@c.TotalMinAmount</span>
+                                    <input name="UpdatedCoupon.TotalMinAmount" class="form-control form-control-sm d-none"
+                                           type="number" step="0.01" value="@c.TotalMinAmount" />
+                                </td>
+                                <td class="field-TotalMax">
+                                    <span>@c.TotalMaxAmount</span>
+                                    <input name="UpdatedCoupon.TotalMaxAmount" class="form-control form-control-sm d-none"
+                                           type="number" step="0.01" value="@c.TotalMaxAmount" />
+                                </td>
+                                <td class="field-IsActive">
+                                    <span class="badge @(c.IsActive ? "bg-success" : "bg-warning text-dark")">
+                                            @(c.IsActive ? "Active" : "Inactive")
+                                    </span>
+
+                                    <!-- Editable input (hidden until edit mode) -->
+                                    <input type="checkbox" name="UpdatedCoupon.IsActive"
+                                           class="form-check-input d-none"
+                                           value="true" @(c.IsActive ? "checked" : "") />
+                                    <input type="hidden" name="UpdatedCoupon.IsActive" value="false" />
+                                </td>
+
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-outline-primary edit-btn"
+                                            onclick="enableEdit(@c.Id)">
+                                        ✏️
+                                    </button>
+                                    <button type="submit" class="btn btn-sm btn-success update-btn d-none">
+                                        Update
+                                    </button>
+                                </td>
+                                </form>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning text-center mt-3">
+                No coupons found.
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function enableEdit(id) {
+            let row = document.getElementById("row-" + id);
+
+            // Hide spans and show inputs in this row
+            row.querySelectorAll("span").forEach(el => el.classList.add("d-none"));
+            row.querySelectorAll("input").forEach(el => el.classList.remove("d-none"));
+
+            // Toggle buttons
+            row.querySelector(".edit-btn").classList.add("d-none");
+            row.querySelector(".update-btn").classList.remove("d-none");
+        }
+    </script>
+}
+

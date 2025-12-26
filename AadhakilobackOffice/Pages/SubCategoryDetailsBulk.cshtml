@@ -1,0 +1,203 @@
+﻿@page
+@model AadhakilobackOffice.Pages.SubCategoryDetailsBulkModel
+@{
+    ViewData["Title"] = "Bulk Subcategory Details";
+    int editId = Model.EditId;
+    var scrollToId = ViewData["ScrollToId"];
+}
+
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h2 class="mb-4 text-center">Bulk Subcategory Details</h2>
+
+        <!-- Insert Form -->
+        <form method="post" asp-page-handler="Add">
+            <div class="row g-3 mb-4">
+                <!-- SubCategoryID -->
+                <div class="col-md-3">
+                    <label asp-for="NewSubCategory.SubCategoryID" class="form-label">SubCategory ID</label>
+                    <input asp-for="NewSubCategory.SubCategoryID" class="form-control" placeholder="SubCategory ID" />
+                </div>
+
+                <!-- Checkboxes -->
+                <div class="col-md-9">
+                    <label class="form-label d-block">Attributes</label>
+                    <div class="d-flex flex-wrap gap-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="NewSubCategory.Return" value="true" />
+                            <input type="hidden" name="NewSubCategory.Return" value="false" />
+                            <label class="form-check-label">Return</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="NewSubCategory.Exchange" value="true" />
+                            <input type="hidden" name="NewSubCategory.Exchange" value="false" />
+                            <label class="form-check-label">Exchange</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="NewSubCategory.Imported" value="true" />
+                            <input type="hidden" name="NewSubCategory.Imported" value="false" />
+                            <label class="form-check-label">Imported</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="NewSubCategory.Organic" value="true" />
+                            <input type="hidden" name="NewSubCategory.Organic" value="false" />
+                            <label class="form-check-label">Organic</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brand -->
+                <div class="col-md-4">
+                    <label asp-for="NewSubCategory.Brand" class="form-label">Brand</label>
+                    <input asp-for="NewSubCategory.Brand" class="form-control" placeholder="Brand" />
+                </div>
+
+                <!-- Good For -->
+                <div class="col-md-4">
+                    <label asp-for="NewSubCategory.GoodFor" class="form-label">Good For</label>
+                    <input asp-for="NewSubCategory.GoodFor" class="form-control" placeholder="Good For" />
+                </div>
+
+                <!-- Shelf Days -->
+                <div class="col-md-4">
+                    <label asp-for="NewSubCategory.ShelfDays" class="form-label">Shelf Days</label>
+                    <input asp-for="NewSubCategory.ShelfDays" class="form-control" placeholder="Shelf Days" />
+                </div>
+
+                <!-- FSSAI -->
+                <div class="col-md-6">
+                    <label asp-for="NewSubCategory.FSSAI" class="form-label">FSSAI</label>
+                    <input asp-for="NewSubCategory.FSSAI" class="form-control" placeholder="FSSAI License No." />
+                </div>
+
+                <!-- Trade License -->
+                <div class="col-md-6">
+                    <label asp-for="NewSubCategory.TradeLicense" class="form-label">Trade License</label>
+                    <input asp-for="NewSubCategory.TradeLicense" class="form-control" placeholder="Trade License No." />
+                </div>
+
+                <!-- Description -->
+                <div class="col-md-12">
+                    <label asp-for="NewSubCategory.Description" class="form-label">Description</label>
+                    <textarea asp-for="NewSubCategory.Description" class="form-control" rows="3" placeholder="Enter description"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="col-md-12 text-end">
+                    <button type="submit" class="btn btn-success px-4">Add</button>
+                </div>
+            </div>
+        </form>
+
+
+        <!-- Table -->
+        @if (Model.SubCategoriesDetailsList != null && Model.SubCategoriesDetailsList.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>SubCategoryID</th>
+                            <th>Return</th>
+                            <th>Exchange</th>
+                            <th>Imported</th>
+                            <th>Organic</th>
+                            <th>Brand</th>
+                            <th>Good For</th>
+                            <th>Shelf Days</th>
+                            <th>FSSAI</th>
+                            <th>Trade License</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.SubCategoriesDetailsList)
+                        {
+                            var isEditing = (item.Id == editId);
+
+                            <tr id="row-@item.Id">
+
+                                @if (isEditing)
+                                {
+                                    <form method="post" asp-page-handler="Update">
+                                        <input type="hidden" name="EditableSubCategory.Id" value="@item.Id" />
+                                    <td>@item.Id</td>
+                                    <td><input name="EditableSubCategory.SubCategoryID" value="@item.SubCategoryID" class="form-control" /></td>
+                                    <td><input type="checkbox" name="EditableSubCategory.Return" value="true" @(item.Return == true ? "checked" : "") /><input type="hidden" name="EditableSubCategory.Return" value="false" /></td>
+                                    <td><input type="checkbox" name="EditableSubCategory.Exchange" value="true" @(item.Exchange == true ? "checked" : "") /><input type="hidden" name="EditableSubCategory.Exchange" value="false" /></td>
+                                    <td><input type="checkbox" name="EditableSubCategory.Imported" value="true" @(item.Imported == true ? "checked" : "") /><input type="hidden" name="EditableSubCategory.Imported" value="false" /></td>
+                                    <td><input type="checkbox" name="EditableSubCategory.Organic" value="true" @(item.Organic == true ? "checked" : "") /><input type="hidden" name="EditableSubCategory.Organic" value="false" /></td>
+                                    <td><input name="EditableSubCategory.Brand" value="@item.Brand" class="form-control" /></td>
+                                    <td><input name="EditableSubCategory.GoodFor" value="@item.GoodFor" class="form-control" /></td>
+                                    <td><input name="EditableSubCategory.ShelfDays" value="@item.ShelfDays" class="form-control" /></td>
+                                    <td><input name="EditableSubCategory.FSSAI" value="@item.FSSAI" class="form-control" /></td>
+                                    <td><input name="EditableSubCategory.TradeLicense" value="@item.TradeLicense" class="form-control" /></td>
+                                    <td>
+                                        <input name="EditableSubCategory.Description" value="@item.Description" class="form-control" />
+                                    </td>
+                                    <td><button type="submit" class="btn btn-sm btn-primary">Update</button></td>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <!-- Normal display -->
+                                    <td>@item.Id</td>
+                                    <td>@item.SubCategoryID</td>
+                                    <td>@(item.Return?.ToString() ?? "NULL")</td>
+                                    <td>@(item.Exchange?.ToString() ?? "NULL")</td>
+                                    <td>@(item.Imported?.ToString() ?? "NULL")</td>
+                                    <td>@(item.Organic?.ToString() ?? "NULL")</td>
+                                    <td>@(item.Brand ?? "NULL")</td>
+                                    <td>@(item.GoodFor ?? "NULL")</td>
+                                    <td>@(item.ShelfDays?.ToString() ?? "NULL")</td>
+                                    <td>@(item.FSSAI ?? "NULL")</td>
+                                    <td>
+                                        <span title="@item.TradeLicense" style="max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block;">
+                                            @(item.TradeLicense ?? "NULL")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span title="@item.Description" style="max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block;">
+                                            @(item.Description ?? "NULL")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <form method="post" asp-page-handler="Edit" asp-route-id="@item.Id">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button>
+                                        </form>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info text-center">No subcategory details found.</div>
+        }
+    </div>
+</div>
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const scrollToId = "@scrollToId";
+            if (scrollToId) {
+                const el = document.getElementById(`row-${scrollToId}`);
+                if (el) {
+                    el.scrollIntoView({ behavior: "smooth", block: "center" });
+                    el.classList.add("highlighted-row");
+                }
+            }
+        });
+    </script>
+
+    <style>
+        .highlighted-row {
+            animation: flashHighlight 2s ease-in-out;
+        }
+    </style>
+}

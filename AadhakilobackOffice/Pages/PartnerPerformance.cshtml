@@ -1,0 +1,59 @@
+﻿@page
+@model AadhakilobackOffice.Pages.PartnerPerformanceModel
+@{
+    ViewData["Title"] = "Partner Performance";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg p-4 bg-white rounded">
+
+    <h2 class="mb-4 text-center">Partner Performance</h2>
+
+    <form method="post" class="row g-3 mb-4">
+        <div class="col-md-4">
+            <label for="FromDate" class="form-label">From Date</label>
+            <input type="date" id="FromDate" name="FromDate"
+                   class="form-control"
+                   value="@Model.FromDate.ToString("yyyy-MM-dd")" />
+        </div>
+
+        <div class="col-md-4">
+            <label for="ToDate" class="form-label">To Date</label>
+            <input type="date" id="ToDate" name="ToDate"
+                   class="form-control"
+                   value="@Model.ToDate.ToString("yyyy-MM-dd")" />
+        </div>
+
+        <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100">Submit</button>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert alert-warning">@Model.Message</div>
+    }
+    else if (Model.partnerDeliverySummaries != null && Model.partnerDeliverySummaries.Count > 0)
+    {
+        <table class="table table-bordered table-striped">
+                <thead class="table-success">
+                <tr>
+                    <th>Partner ID</th>
+                    <th>Partner Name</th>
+                    <th>Total Deliveries</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.partnerDeliverySummaries)
+                {
+                    <tr>
+                        <td>@item.PartnerId</td>
+                        <td>@item.PartnerName</td>
+                        <td>@item.TotalDeliveries</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    </div>
+</div>

@@ -1,0 +1,145 @@
+﻿@page
+@model AadhakilobackOffice.Pages.ProcurementModel
+@{
+    ViewData["Title"] = "Add Expenses";
+}
+
+<h2 class="mb-4 text-center">Add Expenses</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label asp-for="Procurement.ItemName" class="form-label"></label>
+                    <input asp-for="Procurement.ItemName" class="form-control" list="subCategoryList" />
+                    <datalist id="subCategoryList">
+                        @if (Model.distinctSubCategoriesList != null && Model.distinctSubCategoriesList.Any())
+                        {
+                            foreach (var sub in Model.distinctSubCategoriesList)
+                            {
+                                <option value="@sub.SubCategory"></option>
+                            }
+                        }
+                    </datalist>
+                    <span asp-validation-for="Procurement.ItemName" class="text-danger"></span>
+                </div>                
+                <div class="col-md-4">
+                    <label asp-for="Procurement.Quantity" class="form-label"></label>
+                    <input asp-for="Procurement.Quantity" class="form-control" type="number" step="0.01" />
+                    <span asp-validation-for="Procurement.Quantity" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Procurement.Unit" class="form-label"></label>
+                    <select asp-for="Procurement.Unit" class="form-select">
+                        <option>Grams</option>
+                        <option selected>Kilograms</option>
+                        <option>Pieces</option>
+                        <option>Bunches</option>
+                        <option>Dozen</option>   
+                        <option>Litres</option>
+                    </select>
+                    <span asp-validation-for="Procurement.Unit" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label asp-for="Procurement.Amount" class="form-label"></label>
+                    <input asp-for="Procurement.Amount" class="form-control" type="number" step="0.01" />
+                    <span asp-validation-for="Procurement.Amount" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Procurement.VendorName" class="form-label"></label>
+                    <input asp-for="Procurement.VendorName" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Procurement.ProcuredBy" class="form-label"></label>
+                    <input asp-for="Procurement.ProcuredBy" class="form-control" />
+                    <span asp-validation-for="Procurement.ProcuredBy" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label asp-for="Procurement.ProductType" class="form-label"></label>
+                    <select asp-for="Procurement.ProductType" class="form-select">
+                        <option value="Product">Product</option>
+                        <option value="Utility">Utility</option>
+                        <option value="Fuel">Fuel</option>
+                    </select>
+                    <span asp-validation-for="Procurement.ProductType" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Procurement.ProcurementDateTime" class="form-label"></label>
+                    <input asp-for="Procurement.ProcurementDateTime" class="form-control" type="datetime-local" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Procurement.Remarks" class="form-label"></label>
+                    <textarea asp-for="Procurement.Remarks" class="form-control" rows="2"></textarea>
+                </div>
+            </div>
+
+            <div class="card-footer text-end">
+                <button type="submit" class="btn btn-primary px-4 me-2">💾 Save</button>
+                <a asp-page="/Expenses" class="btn btn-secondary px-4">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<hr class="my-5" />
+
+<h3 class="text-center">Expenses Details</h3>
+<div class="table-responsive">
+    <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>id</th>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Unit</th>
+                <th>Amount</th>
+                <th>Vendor</th>
+                <th>Procured By</th>
+                <th>Updated By</th>
+                <th>Product Type</th>
+                <th>Date & Time</th>
+                <th>Created On</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.ProcurementList != null && Model.ProcurementList.Any())
+            {
+                foreach (var item in Model.ProcurementList)
+                {
+                    <tr>
+                        <td>@item.id</td>
+                        <td>@item.ItemName</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Unit</td>
+                        <td>@item.Amount</td>
+                        <td>@item.VendorName</td>
+                        <td>@item.ProcuredBy</td>
+                        <td>@item.UpdatedBy</td>
+                        <td>@item.ProductType</td>
+                        <td>@item.ProcurementDateTime.ToString("dd-MMM-yyyy hh:mm tt")</td>
+                        <td>@item.CreatedOn.ToString("dd-MMM-yyyy hh:mm tt")</td>
+                        <td>@item.Remarks</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" class="text-muted">No Expenses records found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

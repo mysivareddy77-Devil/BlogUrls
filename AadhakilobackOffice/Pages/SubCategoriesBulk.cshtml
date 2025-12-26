@@ -1,0 +1,209 @@
+﻿@page
+@model AadhakilobackOffice.Pages.SubCategoriesBulkModel
+@{
+    ViewData["Title"] = "Manage Bulk Sub-Categories";
+
+}
+
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4">Manage Bulk Sub-Categories</h2>
+
+        @if (Model.SubCategoriesList != null && Model.SubCategoriesList.Any())
+        {
+            <div class="table-responsive">
+                <form method="post">
+                    <div class="card shadow-sm p-4 mb-4 bg-light">
+                        <h4 class="mb-3">Add Sub-Category</h4>
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <input name="CategoryID" class="form-control" placeholder="Category ID" required />
+                            </div>
+                            <div class="col-md-3">
+                                <input name="SubCategoryName" class="form-control" placeholder="Sub-Category Name" required />
+                            </div>
+                            <div class="col-md-3">
+                                <input name="ImageURL" class="form-control" placeholder="Image URL" required />
+                            </div>
+                            <div class="col-md-3">
+                                <input name="Price" class="form-control" placeholder="Price" type="number" step="0.01" required />
+                            </div>
+                            <div class="col-md-3">
+                                <input name="Quantity" class="form-control" placeholder="Quantity" type="number" required />
+                            </div>
+                            <div class="col-md-3">
+                                <input name="Units" class="form-control" placeholder="Units" required />
+                            </div>
+                            <div class="col-md-3">
+                                <input name="Priority" class="form-control" placeholder="Priority" type="number" required />
+                            </div>
+                            <div class="col-md-3">
+                                <input name="Stock" class="form-control" placeholder="Stock" type="number" required />
+                            </div>
+                            <div class="col-md-3">
+                                <input name="MaxItem" class="form-control" placeholder="Max Item" type="number" required />
+                            </div>
+                            <div class="col-md-3">
+                                <input name="HSNCode" class="form-control" placeholder="HSN Code" required />
+                            </div>
+                            <div class="col-md-3">
+                                <input name="GSTPercentage" class="form-control" placeholder="GST %" type="number" step="0.01" required />
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check mt-2">
+                                    <input type="checkbox" name="isAvailable" class="form-check-input" value="true" />
+                                    <label class="form-check-label">Available</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-end">
+                            <button type="submit" asp-page-handler="Add" class="btn btn-success">Add Sub-Category</button>
+                        </div>
+                    </div>
+                </form>
+
+                @{
+                    int editId = ViewData["EditId"] as int? ?? -1;
+                }
+
+
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th>ID</th>
+                            <th>Category ID</th>
+                            <th>
+                                Sub-Category <br />
+                                <input type="text" class="form-control form-control-sm" id="searchSubCategory" placeholder="Search..." onkeyup="filterSubCategory()" />
+                            </th>
+                            <th>Image</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Units</th>
+                            <th>Priority</th>
+                            <th>Stock</th>
+                            <th>Max Item</th>
+                            <th>HSN Code</th>
+                            <th>GST %</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var sub in Model.SubCategoriesList)
+                        {
+                            <tr>
+                                @if (editId == sub.id)
+                                {
+                                    <form method="post">
+                                        <input type="hidden" name="id" value="@sub.id" />
+                                    <td class="text-center">@sub.id</td>
+                                    <td><input name="CategoryID" class="form-control" value="@sub.CategoryID" /></td>
+                                    <td><input name="SubCategory" class="form-control" value="@sub.SubCategory" style="width: 120px;" /></td>
+                                    <td><input name="ImageURL" class="form-control" value="@sub.ImageURL" style="width: 120px;" /></td>
+                                    <td><input name="Price" class="form-control" type="number" step="0.01" style="width: 120px;" value="@sub.Price" /></td>
+                                    <td><input name="Quantity" class="form-control" type="number" style="width: 120px;" value="@sub.Quantity" /></td>
+                                    <td><input name="Units" class="form-control" value="@sub.Units" style="width: 120px;" /></td>
+                                    <td><input name="Priority" class="form-control" type="number" value="@sub.Priority" style="width: 120px;" /></td>
+                                    <td><input name="Stock" class="form-control" type="number" value="@sub.Stock" style="width: 120px;" /></td>
+                                    <td><input name="MaxItem" class="form-control" type="number" style="width: 120px;" value="@sub.MaxItem" /></td>
+                                    <td><input name="HSNCode" class="form-control" value="@sub.HSNCode" style="width: 120px;" /></td>
+                                    <td><input name="GSTPercentage" class="form-control" type="number" step="0.01" value="@sub.GSTPercentage" style="width: 120px;" /></td>
+                                    <td>
+                                        <select name="isAvailable" class="form-select">
+                                            <option value="true" selected="@sub.isAvailable">Available</option>
+                                            <option value="false" selected="@(!sub.isAvailable)">Unavailable</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <button type="submit" asp-page-handler="Update" class="btn btn-sm btn-primary">Update</button>
+                                    </td>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <td class="text-center">@sub.id</td>
+                                    <td class="text-center">@sub.CategoryID</td>
+                                    <td>@sub.SubCategory</td>
+                                    <td>@sub.ImageURL</td>
+                                    <td class="text-end">₹@sub.Price</td>
+                                    <td class="text-end">@sub.Quantity</td>
+                                    <td>@sub.Units</td>
+                                    <td class="text-center">@sub.Priority</td>
+                                    <td class="text-end">@sub.Stock</td>
+                                    <td class="text-end">@sub.MaxItem</td>
+                                    <td>@sub.HSNCode</td>
+                                    <td class="text-end">@sub.GSTPercentage%</td>
+                                    <td class="text-center">
+                                        @if (sub.isAvailable)
+                                        {
+                                            <span class="badge bg-success">Available</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Unavailable</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <form method="post">
+                                            <input type="hidden" name="id" value="@sub.id" />
+                                            <button type="submit" asp-page-handler="Edit" class="btn btn-sm btn-warning">
+                                                ✏️
+                                            </button>
+                                        </form>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="text-muted text-center">No sub-categories found.</p>
+        }
+    </div>
+</div>
+@section Scripts {
+    <script>
+        (function () {
+            // Store scroll position before form submit
+            document.querySelectorAll("form").forEach(form => {
+                form.addEventListener("submit", function () {
+                    sessionStorage.setItem("scrollTop", window.scrollY);
+                });
+            });
+
+            // Restore scroll position on page load
+            window.addEventListener("DOMContentLoaded", function () {
+                const scrollTop = sessionStorage.getItem("scrollTop");
+                if (scrollTop !== null) {
+                    window.scrollTo(0, parseInt(scrollTop));
+                    sessionStorage.removeItem("scrollTop");
+                }
+            });
+        })();
+    </script>
+
+    <script>
+        function filterSubCategory() {
+            var input = document.getElementById("searchSubCategory").value.toLowerCase();
+            var rows = document.querySelectorAll("tbody tr");
+
+            rows.forEach(row => {
+                var subCategoryCell = row.cells[2]; // Sub-Category column
+                if (!subCategoryCell) return;
+
+                var text = subCategoryCell.textContent.toLowerCase();
+                if (text.includes(input)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+}

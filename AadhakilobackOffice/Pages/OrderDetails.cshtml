@@ -276,6 +276,13 @@
             </table>
         </div>
 
+        <form method="post" asp-page-handler="GenerateInvoice" class="d-inline">
+            <input type="hidden" asp-for="OrderID" />
+            <button type="submit" class="btn btn-dark">
+                <i class="bi bi-receipt"></i> Generate Invoice
+            </button>
+        </form>
+
         <!-- Order Notes Section -->
         @if (Model.ExistingNotes != null && Model.ExistingNotes.Any())
         {

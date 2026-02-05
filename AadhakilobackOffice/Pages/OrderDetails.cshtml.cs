@@ -6,6 +6,8 @@ using AadhakiloBackOffice.Services;
 using Microsoft.AspNetCore.Authorization;
 using AadhakilobackOffice.Models;
 using System.ComponentModel.DataAnnotations;
+using AadhakilobackOffice.Services;
+using Microsoft.Playwright;
 
 namespace AadhakiloBackOffice.Pages
 {
@@ -256,6 +258,30 @@ namespace AadhakiloBackOffice.Pages
 
             return RedirectToPage(new { OrderID });
         }
+
+        public async Task<IActionResult> OnPostGenerateInvoiceAsync(
+    [FromServices] RazorViewToStringRenderer renderer)
+        {
+            await GetOrdersDetails();
+
+            var html = await renderer.RenderViewToStringAsync("/Pages/Invoice.cshtml", getOrderDetails);
+
+            using var playwright = await Playwright.CreateAsync();
+            await using var browser = await playwright.Chromium.LaunchAsync(
+                new BrowserTypeLaunchOptions { Headless = true });
+
+            var page = await browser.NewPageAsync();
+            await page.SetContentAsync(html);
+
+            var pdf = await page.PdfAsync(new PagePdfOptions
+            {
+                Format = "A4",
+                PrintBackground = true
+            });
+
+            return File(pdf, "application/pdf", $"Invoice_{OrderID}.pdf");
+        }
+
 
     }
 }

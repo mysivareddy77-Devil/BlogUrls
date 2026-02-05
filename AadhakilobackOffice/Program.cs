@@ -1,4 +1,5 @@
 using AadhakilobackOffice.data;
+using AadhakilobackOffice.Services;
 using AadhakiloBackOffice.Services;
 using Azure.Identity;
 using Microsoft.AspNetCore.Identity;
@@ -53,6 +54,8 @@ builder.Services.AddRazorPages();
 
 // to register your API service
 builder.Services.AddScoped<APIService>();
+builder.Services.AddScoped<RazorViewToStringRenderer>();
+builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 

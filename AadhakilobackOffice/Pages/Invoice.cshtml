@@ -1,0 +1,263 @@
+﻿@{
+    Layout = null;
+}
+
+@using AadhakiloBackOffice.Models
+@model GetOrdersDetailsResponse
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>AadhaKilo Invoice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+            color: #000;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+        }
+
+        .container {
+            width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            background-color: #28af30;
+            color: #fff;
+            padding: 10px;
+        }
+
+        .logo img {
+            height: 60px;
+        }
+
+        .company-details {
+            max-width: 60%;
+            font-size: 12px;
+            line-height: 2.0;
+        }
+
+        /* INFO */
+        .info-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            border-bottom: 1.5px solid #000;
+            line-height: 1.5;
+        }
+
+        .box {
+            width: 50%;
+            padding: 10px;
+            line-height: 1.5;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            table-layout: fixed;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+            border: none;
+        }
+
+        thead th {
+            border-bottom: 1.5px solid #000;
+        }
+
+        .items-table tbody tr:nth-child(odd) {
+            background: #f2f2f2;
+        }
+        
+        .items-table {
+            border-bottom: 1.5px solid #000;
+        }
+
+        .items-table tbody tr:nth-child(even) {
+            background: #fff;
+        }
+
+        /* SUMMARY */
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            gap: 30px;
+        }
+
+        .bank-details{
+            width: 55%;
+            line-height: 2.0;
+        }
+
+        .summary-right table td {
+            padding: 6px;
+        }
+
+        .footer {
+            margin-top: 35px;
+            font-size: 12px;
+        }
+
+        .thankyou {
+            margin-top: 25px;
+            padding: 10px;
+            text-align: center;
+            background: #28af30;
+            color: #fff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logo">
+                <img src="https://backoffice.aadhakilo.com/images/aadhakilo_logo.png" />
+            </div>
+
+            <div class="company-details">
+                <strong>Croptech Innovations Private Limited</strong><br />
+                CIN: U46909TS2025PTC195879<br />
+                GST: 36AAMCC5525F1ZN<br />
+                9-1-364/c/36/a, A Lane, Lunger House,<br />
+                Hyderabad, Telangana - 500008
+            </div>
+        </div>
+
+        <!-- INFO -->
+        <div class="info-section">
+            <div class="box">
+                <b>Invoice No:</b>
+                ADKBKGQ@(Model.OrdersDetails.OrderPlacedAt.ToString("ddMMMyyyy").ToUpper())-@Model.InvoiceID<br />
+                <b>Date of Issue:</b> @Model.OrdersDetails.OrderPlacedAt.ToString("dd-MMM-yyyy")<br />
+                <b>Due Date:</b> @Model.OrdersDetails.OrderPlacedAt.ToString("dd-MMM-yyyy")
+            </div>
+
+            <div class="box">
+                <b>Bill To</b><br />
+                @Model.OrdersDetails.SelectedAddress<br />
+                <b>Phone:</b> @Model.OrdersDetails.PhoneNumber
+            </div>
+        </div>
+
+        <!-- ITEMS -->
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th style="width:5%">#</th>
+                    <th style="width:35%">Item</th>
+                    <th style="width:10%">Qty</th>
+                    <th style="width:10%">Units</th>
+                    <th style="width:20%">Price (₹)</th>
+                    <th style="width:20%">Total Price (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int i = 1;
+                }
+                @foreach (var item in Model.OrderProducts)
+                {
+                    <tr>
+                        <td>@i</td>
+                        <td>@item.SubCategory</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Units</td>
+                        <td>@item.Price.ToString("0.00")</td>
+                        <td>@item.TotalPrice.ToString("0.00")</td>
+                    </tr>
+                    i++;
+                }
+            </tbody>
+        </table>
+
+        <!-- SUMMARY -->
+        <div class="summary-row">
+
+            <!-- BANK -->
+            <div class="bank-details">
+                <b>Account Details</b><br />
+                Account Name: Croptech Innovations Private Limited<br />
+                Account Number: 925020015264323<br />
+                Branch: Gachibowli<br />
+                IFSC: UTIB0000733<br />
+                SWIFT: AXISINBB553
+            </div>
+
+            <!-- TOTAL -->
+            <div class="summary-right" style="width:40%;">
+                <table width="100%">
+                    <tr>
+                        <td>Item Amount</td>
+                        <td>₹@Model.OrdersDetails.ItemAmount.ToString("0.00")</td>
+                    </tr>
+                    <tr>
+                        <td>Handling Fee</td>
+                        <td>₹@Model.OrdersDetails.HandlingFee.ToString("0.00")</td>
+                    </tr>
+                    <tr>
+                        <td>Delivery Fee</td>
+                        <td>₹@Model.OrdersDetails.DeliveryFee.ToString("0.00")</td>
+                    </tr>
+                    <tr>
+                        <td>Discount</td>
+                        <td>₹@Model.OrdersDetails.Discount.ToString("0.00")</td>
+                    </tr>
+                    <tr>
+                        <td>CGST</td>
+                        <td>₹@Model.OrdersDetails.CGST.ToString("0.00")</td>
+                    </tr>
+                    <tr>
+                        <td>SGST</td>
+                        <td>₹@Model.OrdersDetails.SGST.ToString("0.00")</td>
+                    </tr>
+                    <tr>
+                        <td><b>Total Amount</b></td>
+                        <td><b>₹@Model.OrdersDetails.TotalAmount.ToString("0.00")</b></td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <b>
+                Terms & Conditions or Payment & Delivery Policy:
+            </b>
+            <ul>
+                <li>Full Payment: 100% payment is required in advance before processing and dispatch of items.</li>
+                <li>Non-Refundable: All payments made are final and non-refundable under any circumstances.</li>
+                <li>Delivery Timeline: Items will be delivered within 24 hours from the time of receipt of payment.</li>
+            </ul>
+
+            <div class="thankyou">
+                Thank you for your business!
+            </div>
+        </div>
+    </div>
+</body>
+</html>

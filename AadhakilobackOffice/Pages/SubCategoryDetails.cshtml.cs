@@ -28,17 +28,23 @@ namespace AadhakiloBackOffice.Pages
 
         public async Task<IActionResult> OnGetAsync()
         {
-
             if (TempData.ContainsKey("ScrollToId"))
             {
                 ViewData["ScrollToId"] = TempData["ScrollToId"];
             }
 
+            if (TempData.ContainsKey("EditId"))
+            {
+                EditId = Convert.ToInt32(TempData["EditId"]);
+            }
+
             await LoadSubCategoryDetails();
+
+            EditableSubCategory = SubCategoriesDetailsList
+                .FirstOrDefault(x => x.Id == EditId) ?? new();
 
             return Page();
         }
-
         private async Task LoadSubCategoryDetails()
         {
             try
@@ -59,7 +65,12 @@ namespace AadhakiloBackOffice.Pages
         {
             try
             {
-                var response = await _apiService.PostAPI("AddSubCategoryDetails", NewSubCategory);
+                string agentName = User.Identity?.Name ?? "Unknown";
+
+                SubCategoriesDetailsRequest subCategoriesDetailsRequest = new SubCategoriesDetailsRequest();
+                subCategoriesDetailsRequest.subCategoriesDetails = NewSubCategory;
+                subCategoriesDetailsRequest.agentName = agentName;
+                var response = await _apiService.PostAPI("AddSubCategoryDetails", subCategoriesDetailsRequest);
 
                 await LoadSubCategoryDetails();
             }
@@ -71,17 +82,12 @@ namespace AadhakiloBackOffice.Pages
             return Page();
         }
 
-        public async Task<IActionResult> OnPostEdit(int id)
+        public IActionResult OnPostEdit(int id)
         {
-            var scrollToId = ViewData["ScrollToId"]?.ToString();
+            TempData["ScrollToId"] = id;
+            TempData["EditId"] = id;
 
-            await LoadSubCategoryDetails(); // <-- You must reload the list
-            EditId = id;
-
-            // Optional: pre-fill the EditableSubCategory
-            EditableSubCategory = SubCategoriesDetailsList.FirstOrDefault(x => x.Id == id) ?? new();
-
-            return Page();
+            return RedirectToPage();
         }
 
 
@@ -91,7 +97,13 @@ namespace AadhakiloBackOffice.Pages
             {
                 var scrollToId = ViewData["ScrollToId"]?.ToString();
 
-                var response = await _apiService.PostAPI("UpdateSubCategoryDetails", EditableSubCategory);
+                string agentName = User.Identity?.Name ?? "Unknown";
+
+                SubCategoriesDetailsRequest subCategoriesDetailsRequest = new SubCategoriesDetailsRequest();
+                subCategoriesDetailsRequest.subCategoriesDetails = EditableSubCategory;
+                subCategoriesDetailsRequest.agentName = agentName;
+
+                var response = await _apiService.PostAPI("UpdateSubCategoryDetails", subCategoriesDetailsRequest);
 
                 // After update, reload list
                 await LoadSubCategoryDetails();

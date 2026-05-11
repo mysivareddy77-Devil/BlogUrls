@@ -19,6 +19,12 @@
     <PackageReference Include="Microsoft.Playwright" Version="1.57.0" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.0" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGenerators.Mvc" Version="9.0.0" />
+    <PackageReference Include="QuestPDF" Version="2026.2.1" />
   </ItemGroup>
+
+	<!-- 🔥 THIS IS THE FIX -->
+	<Target Name="PlaywrightInstall" AfterTargets="Publish">
+		<Exec Command="playwright install chromium" />
+	</Target>
 
 </Project>

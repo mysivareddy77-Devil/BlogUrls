@@ -14,9 +14,14 @@
         public int MaxItem { get; set; }
         public string HSNCode { get; set; }
         public decimal GSTPercentage { get; set; }
+        public string? UpdatedBy { get; set; }
         public bool isAvailable { get; set; }
     }
-
+    public class SubCategoriesRequest
+    {
+        public SubCategories subCategories { get; set; }
+        public string agentName { get; set; }
+    }
     public class DistinctSubCategories
     {
         public required string SubCategory { get; set; }

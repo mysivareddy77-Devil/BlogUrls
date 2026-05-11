@@ -41,6 +41,7 @@
                     <th>Category</th>
                     <th>Image</th>
                     <th>Priority</th>
+                    <th>UpdatedBy</th>
                     <th>Status</th>
                     <th style="width: 150px;">Actions</th>
                 </tr>
@@ -58,6 +59,7 @@
                                 <td><input name="Category" class="form-control" value="@cat.Category" /></td>
                                 <td><input name="ImageURL" class="form-control" value="@cat.ImageURL" /></td>
                                 <td><input name="Priority" class="form-control" type="number" value="@cat.Priority" /></td>
+                                <td>@cat.UpdatedBy</td>
                                 <td>
                                     <select name="isAvailable" class="form-select">
                                         <option value="true" selected="@cat.isAvailable">Available</option>
@@ -78,6 +80,7 @@
                             <td>@cat.Category</td>
                             <td>@cat.ImageURL</td>
                             <td>@cat.Priority</td>
+                            <td>@cat.UpdatedBy</td>
                             <td>
                                 <span class="badge @(cat.isAvailable ? "bg-success" : "bg-secondary")">
                                     @(cat.isAvailable ? "Available" : "Unavailable")

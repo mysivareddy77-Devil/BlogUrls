@@ -16,14 +16,16 @@ namespace AadhakilobackOffice.Models
 
         [Required(ErrorMessage = "Quantity is required")]
         [Range(0.01, double.MaxValue, ErrorMessage = "Quantity must be greater than 0")]
-        public decimal Quantity { get; set; }
+        public decimal? Quantity { get; set; }
 
         [Required(ErrorMessage = "Amount is required")]
         [Range(0.01, double.MaxValue, ErrorMessage = "Amount must be greater than 0")]
-        public decimal Amount { get; set; }
+        public decimal? Amount { get; set; }
 
         [Display(Name = "Vendor Name")]
-        public string? VendorName { get; set; }
+        public string? VendorName { get; set; }  
+        [Display(Name = "Payment Type")]
+        public string? PaymentType { get; set; }
 
         [Required(ErrorMessage = "Procured By is required")]
         [Display(Name = "Procured By")]
@@ -37,7 +39,7 @@ namespace AadhakilobackOffice.Models
         public string? ProductType { get; set; }
 
         [Display(Name = "Procurement Date Time")]
-        public DateTime ProcurementDateTime { get; set; }
+        public DateTime? ProcurementDateTime { get; set; }
         public DateTime CreatedOn { get; set; }
         public string? Remarks { get; set; }
     }

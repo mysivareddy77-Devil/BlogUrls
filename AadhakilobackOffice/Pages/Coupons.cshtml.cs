@@ -41,6 +41,8 @@ namespace AadhakiloBackOffice.Pages
 
             try
             {
+                string agentName = User.Identity?.Name ?? "Unknown";
+                NewCoupon.UpdatedBy = agentName;
                 await _apiService.PostAPI("AddCoupons", NewCoupon);
                 TempData["SuccessMessage"] = "Coupon added successfully!";
             }
@@ -62,6 +64,8 @@ namespace AadhakiloBackOffice.Pages
 
             try
             {
+                string agentName = User.Identity?.Name ?? "Unknown";
+                UpdatedCoupon.UpdatedBy = agentName;
                 string req = JsonSerializer.Serialize(UpdatedCoupon);
                 await _apiService.PostAPI("UpdateCoupons", UpdatedCoupon);
                 TempData["SuccessMessage"] = "Coupon updated successfully!";

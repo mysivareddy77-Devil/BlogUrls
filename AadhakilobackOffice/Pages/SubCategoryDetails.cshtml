@@ -110,6 +110,7 @@
                             <th>FSSAI</th>
                             <th>Trade License</th>
                             <th>Description</th>
+                            <th>UpdatedBy</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -136,6 +137,11 @@
                                     <td><input name="EditableSubCategory.TradeLicense" value="@item.TradeLicense" class="form-control" /></td>
                                     <td>
                                         <input name="EditableSubCategory.Description" value="@item.Description" class="form-control" />
+                                    </td>
+                                    <td>
+                                        <span title="@item.UpdatedBy" style="max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block;">
+                                                @(item.UpdatedBy ?? "NULL")
+                                        </span>
                                     </td>
                                     <td><button type="submit" class="btn btn-sm btn-primary">Update</button></td>
                                     </form>
@@ -164,6 +170,11 @@
                                         </span>
                                     </td>
                                     <td>
+                                        <span title="@item.UpdatedBy" style="max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block;">
+                                            @(item.UpdatedBy ?? "NULL")
+                                        </span>
+                                    </td>
+                                    <td>
                                         <form method="post" asp-page-handler="Edit" asp-route-id="@item.Id">
                                             <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button>
                                         </form>
@@ -185,12 +196,21 @@
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const scrollToId = "@scrollToId";
-            if (scrollToId) {
-                const el = document.getElementById(`row-${scrollToId}`);
-                if (el) {
-                    el.scrollIntoView({ behavior: "smooth", block: "center" });
-                    el.classList.add("highlighted-row");
-                }
+
+            if (scrollToId && scrollToId !== "") {
+
+                setTimeout(() => {
+                    const el = document.getElementById(`row-${scrollToId}`);
+
+                    if (el) {
+                        el.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                        });
+
+                        el.classList.add("highlighted-row");
+                    }
+                }, 200);
             }
         });
     </script>

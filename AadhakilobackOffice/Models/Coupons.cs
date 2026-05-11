@@ -15,6 +15,7 @@
         public decimal? ItemMaxAmount { get; set; }
         public decimal? TotalMinAmount { get; set; }
         public decimal? TotalMaxAmount { get; set; }
+        public string? UpdatedBy { get; set; }
         public bool IsActive { get; set; }
     }
 }

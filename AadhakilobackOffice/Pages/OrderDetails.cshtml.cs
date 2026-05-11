@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using AadhakiloBackOffice.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -7,7 +7,9 @@ using Microsoft.AspNetCore.Authorization;
 using AadhakilobackOffice.Models;
 using System.ComponentModel.DataAnnotations;
 using AadhakilobackOffice.Services;
-using Microsoft.Playwright;
+using AadhakilobackOffice.Documents;
+using QuestPDF.Infrastructure;
+using QuestPDF.Fluent;
 
 namespace AadhakiloBackOffice.Pages
 {
@@ -37,7 +39,14 @@ namespace AadhakiloBackOffice.Pages
         public List<Note> ExistingNotes { get; set; } = new();
 
         private readonly APIService _apiService;
+        [BindProperty]
+        public decimal HandlingFee { get; set; }
 
+        [BindProperty]
+        public decimal DeliveryFee { get; set; }
+
+        [BindProperty]
+        public decimal Discount { get; set; }
         public OrderDetailsModel(APIService apiService)
         {
             _apiService = apiService;
@@ -74,6 +83,8 @@ namespace AadhakiloBackOffice.Pages
             catch
             {
                 TempData["NotificationStatus"] = "Failed to fetch payment status.";
+                TempData["NotificationType"] = "warning";
+
             }
 
             return RedirectToPage(new { OrderID }); // Redirect to avoid ?handler in URL
@@ -100,10 +111,14 @@ namespace AadhakiloBackOffice.Pages
                 {
                     PaymentStatus = true;
                     TempData["NotificationStatus"] = "Payment status: Paid.";
+                    TempData["NotificationType"] = "success";
+
                 }
                 else
                 {
                     TempData["NotificationStatus"] = "Payment not completed yet.";
+                    TempData["NotificationType"] = "danger";
+
                 }
             }
             catch { }
@@ -145,7 +160,10 @@ namespace AadhakiloBackOffice.Pages
                     Message = "No data available";
                 }
             }
-            catch { }
+            catch
+            {
+
+            }
         }
 
         // Handle delivery status update POST
@@ -175,7 +193,52 @@ namespace AadhakiloBackOffice.Pages
 
             return RedirectToPage(new { OrderID });
         }
+        public async Task<IActionResult> OnPostUpdateChargesAsync()
+        {
+            await GetOrdersDetails();
 
+            decimal itemAmount = 0;
+            decimal totalCGST = 0;
+            decimal totalSGST = 0;
+
+            if (getOrderDetails?.OrderProducts != null)
+            {
+                foreach (var orderProd in getOrderDetails.OrderProducts)
+                {
+                    itemAmount += orderProd.TotalPrice;
+
+                    totalCGST += orderProd.CGST ?? 0;
+                    totalSGST += orderProd.SGST ?? 0;
+                }
+            }
+
+            decimal totalAmount =
+                itemAmount +
+                HandlingFee +
+                DeliveryFee +
+                totalCGST +
+                totalSGST -
+                Discount;
+
+            var updatePayload = new
+            {
+                OrderID = OrderID,
+                ItemAmount = itemAmount,
+                HandlingFee = HandlingFee,
+                DeliveryFee = DeliveryFee,
+                CGST = totalCGST,
+                SGST = totalSGST,
+                Discount = Discount,
+                TotalAmount = totalAmount
+            };
+
+            await _apiService.PostAPI("UpdateOrderAmounts", updatePayload);
+
+            TempData["NotificationStatus"] = "Charges updated successfully!";
+            TempData["NotificationType"] = "success";
+
+            return RedirectToPage(new { OrderID });
+        }
         // Handle sending communication (email/sms/whatsapp)
         public async Task<IActionResult> OnPostSendNotificationAsync()
         {
@@ -207,15 +270,21 @@ namespace AadhakiloBackOffice.Pages
 
                     var response = await _apiService.PostAPI("SendOrderDetails", payload);
                     TempData["NotificationStatus"] = "Notification sent successfully.";
+                    TempData["NotificationType"] = "success";
+
                 }
                 else
                 {
                     TempData["NotificationStatus"] = $"Notification blocked. This action is only allowed when the delivery status is 'Order Placed'. Current status: '{DeliveryStatus}'.";
+                    TempData["NotificationType"] = "warning";
+
                 }
             }
             catch
             {
                 TempData["NotificationStatus"] = "Failed to send notification.";
+                TempData["NotificationType"] = "danger";
+
             }
 
             return RedirectToPage(new { OrderID });
@@ -237,6 +306,8 @@ namespace AadhakiloBackOffice.Pages
 
                 var response = await _apiService.PostAPI("InsertNotes", note);
                 TempData["NotificationStatus"] = "Note saved successfully!";
+                TempData["NotificationType"] = "success";
+
             }
 
             return RedirectToPage(new { OrderID });
@@ -244,44 +315,161 @@ namespace AadhakiloBackOffice.Pages
 
         public async Task<IActionResult> OnPostAddProductsAsync()
         {
-            decimal Total = 0;
+            decimal itemAmount = 0;
+            decimal totalCGST = 0;
+            decimal totalSGST = 0;
 
             foreach (var product in BookingProducts)
             {
                 product.BookingID = OrderID;
+
+                // Product total
                 product.TotalPrice = product.Units * product.Price;
-                Total += product.TotalPrice;
             }
 
+            // Save products first
             var response = await _apiService.PostAPI("AddBookingProduct", BookingProducts);
-            TempData["BookingProducts"] = "BookingProducts saved successfully!";
+
+            // Get existing order details
+            await GetOrdersDetails();
+
+            var order = getOrderDetails.OrdersDetails;
+
+            // Existing charges
+            decimal handlingFee = order.HandlingFee;
+            decimal deliveryFee = order.DeliveryFee;
+            decimal discount = order.Discount;
+
+            if (getOrderDetails != null)
+            {
+                if (getOrderDetails.OrderProducts != null)
+                {
+                    foreach (var orderProd in getOrderDetails.OrderProducts)
+                    {
+                        itemAmount += orderProd.TotalPrice;
+
+                        totalCGST += orderProd.CGST ?? 0;
+                        totalSGST += orderProd.SGST ?? 0;
+                    }
+                }
+            }
+
+            // New calculations
+            decimal totalAmount =
+            itemAmount +
+            handlingFee +
+            deliveryFee +
+            totalCGST +
+            totalSGST -
+            discount;
+
+            // Update order totals
+            var updatePayload = new
+            {
+                OrderID = OrderID,
+                ItemAmount = itemAmount,
+
+                HandlingFee = handlingFee,
+                DeliveryFee = deliveryFee,
+
+                CGST = totalCGST,
+                SGST = totalSGST,
+
+                Discount = discount,
+
+                TotalAmount = totalAmount
+            };
+
+            // Call API to update order amounts
+            await _apiService.PostAPI("UpdateOrderAmounts", updatePayload);
+
+            TempData["NotificationStatus"] = "Products added and order amount updated successfully!";
+            TempData["NotificationType"] = "success";
 
             return RedirectToPage(new { OrderID });
         }
 
-        public async Task<IActionResult> OnPostGenerateInvoiceAsync(
-    [FromServices] RazorViewToStringRenderer renderer)
+        //   public async Task<IActionResult> OnPostGenerateInvoiceAsync(
+        //[FromServices] RazorViewToStringRenderer renderer)
+        //   {
+        //       await GetOrdersDetails();
+
+        //       // ❌ Order not delivered
+        //       if (getOrderDetails.OrdersDetails.DeliveryStatus != "Order Delivered")
+        //       {
+        //           TempData["NotificationStatus"] = "Invoice can be generated only after the order is delivered.";
+        //           TempData["NotificationType"] = "danger";
+        //           return RedirectToPage(new { OrderID });
+        //       }
+
+        //       // ❌ Invoice ID not available
+        //       if (getOrderDetails.InvoiceID <= 0)
+        //       {
+        //           TempData["NotificationStatus"] = "Invoice is not available for this order yet.";
+        //           TempData["NotificationType"] = "warning";
+        //           return RedirectToPage(new { OrderID });
+        //       }
+
+        //       // ✅ Generate invoice (no toast, direct download)
+        //       var html = await renderer.RenderViewToStringAsync(
+        //           "/Pages/Invoice.cshtml", getOrderDetails);
+
+        //       using var playwright = await Playwright.CreateAsync();
+        //       await using var browser = await playwright.Chromium.LaunchAsync(
+        //           new BrowserTypeLaunchOptions
+        //           {
+        //               Headless = true,
+        //               Args = new[]
+        //               {
+        //           "--no-sandbox",
+        //           "--disable-setuid-sandbox",
+        //           "--disable-dev-shm-usage"
+        //               }
+        //           });
+
+        //       var page = await browser.NewPageAsync();
+        //       await page.SetContentAsync(html, new PageSetContentOptions
+        //       {
+        //           WaitUntil = WaitUntilState.NetworkIdle
+        //       });
+
+        //       var pdf = await page.PdfAsync(new PagePdfOptions
+        //       {
+        //           Format = "A4",
+        //           PrintBackground = true
+        //       });
+
+        //       return File(pdf, "application/pdf", $"Invoice_{OrderID}.pdf");
+        //   }
+
+        public async Task<IActionResult> OnPostGenerateInvoiceAsync()
         {
             await GetOrdersDetails();
 
-            var html = await renderer.RenderViewToStringAsync("/Pages/Invoice.cshtml", getOrderDetails);
-
-            using var playwright = await Playwright.CreateAsync();
-            await using var browser = await playwright.Chromium.LaunchAsync(
-                new BrowserTypeLaunchOptions { Headless = true });
-
-            var page = await browser.NewPageAsync();
-            await page.SetContentAsync(html);
-
-            var pdf = await page.PdfAsync(new PagePdfOptions
+            // ❌ Order not delivered
+            if (getOrderDetails.OrdersDetails.DeliveryStatus != "Order Delivered")
             {
-                Format = "A4",
-                PrintBackground = true
-            });
+                TempData["NotificationStatus"] = "Invoice can be generated only after the order is delivered.";
+                TempData["NotificationType"] = "danger";
+                return RedirectToPage(new { OrderID });
+            }
 
-            return File(pdf, "application/pdf", $"Invoice_{OrderID}.pdf");
+            // ❌ Invoice ID not available
+            if (getOrderDetails.InvoiceID <= 0)
+            {
+                TempData["NotificationStatus"] = "Invoice is not available for this order yet.";
+                TempData["NotificationType"] = "warning";
+                return RedirectToPage(new { OrderID });
+            }
+
+            // ✅ Generate PDF using QuestPDF
+            QuestPDF.Settings.License = LicenseType.Community;
+
+            var document = new InvoiceDocument(getOrderDetails);
+            var pdfBytes = document.GeneratePdf();
+
+            return File(pdfBytes, "application/pdf", $"Invoice_{OrderID}.pdf");
         }
-
 
     }
 }

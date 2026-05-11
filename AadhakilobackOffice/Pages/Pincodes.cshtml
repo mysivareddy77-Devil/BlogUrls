@@ -39,6 +39,7 @@
                             Allowed Pin Code <br />
                             <input type="text" class="form-control form-control-sm" placeholder="Search Pincode" onkeyup="filterTable()" id="searchPincode" />
                         </th>
+                        <th>UpdatedBy</th>
                         <th>Status</th>
                     </tr>
                 </thead>
@@ -49,6 +50,7 @@
                         <tr>
                             <td>@pin.id</td>
                             <td>@pin.AllowedPinCodes</td>
+                            <td>@pin.UpdatedBy</td>
                             <td>
                                 <form method="post" asp-page-handler="UpdateStatus">
                                     <input type="hidden" name="PincodeId" value="@pin.id" />

@@ -63,6 +63,8 @@ namespace AadhakilobackOffice.Models
         public string? ImageURL { get; set; }
         public int Units { get; set; }
         public string Quantity { get; set; }
+        public decimal SGST { get; set; }
+        public decimal CGST { get; set; }
         public decimal Price { get; set; }
         public decimal TotalPrice { get; set; }
     }

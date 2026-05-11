@@ -63,7 +63,13 @@ namespace AadhakiloBackOffice.Pages
                     isAvailable = form["isAvailable"] == "true"
                 };
 
-                string responseContent = await _apiService.PostAPI("AddSubCategories", subCategory);
+                string agentName = User.Identity?.Name ?? "Unknown";
+
+                SubCategoriesRequest subcategoryRequest = new SubCategoriesRequest();
+                subcategoryRequest.agentName = agentName;
+                subcategoryRequest.subCategories = subCategory;
+
+                string responseContent = await _apiService.PostAPI("AddSubCategories", subcategoryRequest);
             }
             catch (Exception ex)
             {
@@ -101,7 +107,13 @@ namespace AadhakiloBackOffice.Pages
                 isAvailable = Request.Form["isAvailable"] == "true"
             };
 
-            await _apiService.PostAPI("UpdateSubCategories", sub); // Replace with your actual update method
+            string agentName = User.Identity?.Name ?? "Unknown";
+
+            SubCategoriesRequest subcategoryRequest = new SubCategoriesRequest();
+            subcategoryRequest.agentName = agentName;
+            subcategoryRequest.subCategories = sub;
+
+            await _apiService.PostAPI("UpdateSubCategories", subcategoryRequest); // Replace with your actual update method
             await LoadSubCategories();
             return Page();
         }

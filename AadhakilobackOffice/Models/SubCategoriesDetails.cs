@@ -14,5 +14,13 @@
         public string? FSSAI { get; set; }
         public string? TradeLicense { get; set; }
         public string? Description { get; set; }
+        public string? UpdatedBy { get; set; }
+
+    }
+
+    public class SubCategoriesDetailsRequest
+    {
+        public SubCategoriesDetails subCategoriesDetails { get; set; }
+        public string agentName { get; set; }
     }
 }

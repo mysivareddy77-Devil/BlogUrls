@@ -9,8 +9,8 @@ using System.Text.Json;
 
 namespace AadhakilobackOffice.Pages
 {
-    [Authorize(Roles = "Admin,Agent")]
 
+    [Authorize(Roles = "Admin,Agent")]
     public class ProcurementModel : PageModel
     {
         [BindProperty]
@@ -74,6 +74,7 @@ namespace AadhakilobackOffice.Pages
                 decimal quantity = decimal.TryParse(form["Procurement.Quantity"], out decimal q) ? q : 0;
                 decimal amount = decimal.TryParse(form["Procurement.Amount"], out decimal a) ? a : 0;
                 string vendorName = form["Procurement.VendorName"];
+                string paymentType = form["Procurement.PaymentType"];
                 string procuredBy = form["Procurement.ProcuredBy"];
                 string productType = form["Procurement.ProductType"];
                 string updatedBy = form["Procurement.UpdatedBy"];
@@ -93,6 +94,7 @@ namespace AadhakilobackOffice.Pages
                     Quantity = quantity,
                     Amount = amount,
                     VendorName = vendorName,
+                    PaymentType = paymentType,
                     ProcuredBy = procuredBy,
                     ProductType = productType,
                     UpdatedBy = User.Identity?.Name,
@@ -128,6 +130,31 @@ namespace AadhakilobackOffice.Pages
             }
         }
 
+        public async Task<IActionResult> OnPostUpdate()
+        {
+            var form = Request.Form;
+
+            var procurement = new Procurement
+            {
+                id = Convert.ToInt32(form["id"]),
+                ItemName = form["ItemName"],
+                Quantity = decimal.Parse(form["Quantity"]),
+                Unit = form["Unit"],
+                Amount = decimal.Parse(form["Amount"]),
+                VendorName = form["VendorName"],
+                PaymentType = form["PaymentType"],
+                ProcuredBy = form["ProcuredBy"],
+                UpdatedBy = User.Identity?.Name,
+                ProductType = form["ProductType"],
+                Remarks = form["Remarks"],
+                ProcurementDateTime = DateTime.Parse(form["ProcurementDateTime"])
+            };
+
+            await _apiService.PostAPI("UpdateProcurement", procurement);
+
+            return new JsonResult(new { success = true });
+        }
+
     }
 
     // Extension method
@@ -141,4 +168,6 @@ namespace AadhakilobackOffice.Pages
             );
         }
     }
+
+
 }

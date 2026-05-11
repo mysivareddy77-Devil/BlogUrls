@@ -62,10 +62,12 @@ namespace AadhakiloBackOffice.Pages
                 await LoadPincodes();
                 return Page();
             }
+            string agentName = User.Identity?.Name ?? "Unknown";
 
             var payload = new
             {
                 AllowedPinCodes = NewPincode,
+                UpdatedBy= agentName,
                 IsActive = IsActive
             };
 
@@ -83,9 +85,11 @@ namespace AadhakiloBackOffice.Pages
 
         public async Task<IActionResult> OnPostUpdateStatusAsync()
         {
+            string agentName = User.Identity?.Name ?? "Unknown";
             var payload = new
             {
                 AllowedPinCodes = AllowedPinCodes,
+                UpdatedBy= agentName,
                 IsActive = IsActive
             };
 

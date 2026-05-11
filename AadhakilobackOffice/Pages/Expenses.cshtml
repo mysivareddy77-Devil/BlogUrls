@@ -9,7 +9,8 @@
 <div class="card shadow-sm">
     <div class="card-body">
         <form method="post">
-            <div class="row mb-3">
+            @Html.AntiForgeryToken()
+            <div class="row mb-3">  
                 <div class="col-md-4">
                     <label asp-for="Procurement.ItemName" class="form-label"></label>
                     <input asp-for="Procurement.ItemName" class="form-control" list="subCategoryList" />
@@ -54,26 +55,42 @@
                     <input asp-for="Procurement.VendorName" class="form-control" />
                 </div>
                 <div class="col-md-4">
+                    <label asp-for="Procurement.PaymentType" class="form-label"></label>
+                    <select asp-for="Procurement.PaymentType" class="form-select">
+                        <option value="Paid">Paid</option>
+                        <option value="UnPaid">UnPaid</option>
+                    </select>
+                </div>
+                
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
                     <label asp-for="Procurement.ProcuredBy" class="form-label"></label>
                     <input asp-for="Procurement.ProcuredBy" class="form-control" />
                     <span asp-validation-for="Procurement.ProcuredBy" class="text-danger"></span>
                 </div>
-            </div>
-
-            <div class="row mb-3">
                 <div class="col-md-4">
                     <label asp-for="Procurement.ProductType" class="form-label"></label>
                     <select asp-for="Procurement.ProductType" class="form-select">
                         <option value="Product">Product</option>
                         <option value="Utility">Utility</option>
                         <option value="Fuel">Fuel</option>
+                        <option value="Assets">Assets</option>
+                        <option value="GST">GST</option>
+                        <option value="TDS">TDS</option>
+                        <option value="Compliance">Compliance</option>
+                        <option value="Well Being">Well Being</option>
                     </select>
                     <span asp-validation-for="Procurement.ProductType" class="text-danger"></span>
                 </div>
                 <div class="col-md-4">
                     <label asp-for="Procurement.ProcurementDateTime" class="form-label"></label>
                     <input asp-for="Procurement.ProcurementDateTime" class="form-control" type="datetime-local" />
-                </div>
+                </div>               
+            </div>
+            
+            <div class="row mb-1">               
                 <div class="col-md-4">
                     <label asp-for="Procurement.Remarks" class="form-label"></label>
                     <textarea asp-for="Procurement.Remarks" class="form-control" rows="2"></textarea>
@@ -92,41 +109,69 @@
 
 <h3 class="text-center">Expenses Details</h3>
 <div class="table-responsive">
-    <table class="table table-bordered table-striped text-center align-middle">
-        <thead class="table-dark">
+    <table id="expensesTable" class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-success">
             <tr>
                 <th>id</th>
                 <th>Item</th>
                 <th>Qty</th>
                 <th>Unit</th>
                 <th>Amount</th>
-                <th>Vendor</th>
+                <th>Vendor Name</th>
+                <th>Payment Type</th>
                 <th>Procured By</th>
                 <th>Updated By</th>
                 <th>Product Type</th>
                 <th>Date & Time</th>
                 <th>Created On</th>
                 <th>Remarks</th>
+                <th>Action</th>
+            </tr>
+            <tr>
+                <th><input type="text" placeholder="Search id" class="column-search form-control form-control-sm" /></th>
+                <th><input type="text" placeholder="Search Item" class="column-search form-control form-control-sm" /></th>
+                <th><input type="text" placeholder="Search Qty" class="column-search form-control form-control-sm" /></th>
+                <th><input type="text" placeholder="Search Unit" class="column-search form-control form-control-sm" /></th>
+                <th><input type="text" placeholder="Search Amount" class="column-search form-control form-control-sm" /></th>
+                <th><input type="text" placeholder="Search Vendor" class="column-search form-control form-control-sm" /></th>
+                <th><input type="text" placeholder="Search Payment" class="column-search form-control form-control-sm" /></th>
+                <th><input type="text" placeholder="Search Procured By" class="column-search form-control form-control-sm" /></th>
+                <th><input type="text" placeholder="Search Updated By" class="column-search form-control form-control-sm" /></th>
+                <th><input type="text" placeholder="Search Product Type" class="column-search form-control form-control-sm" /></th>
+                <th><input type="text" placeholder="Search Date" class="column-search form-control form-control-sm" /></th>
+                <th><input type="text" placeholder="Search Created On" class="column-search form-control form-control-sm" /></th>
+                <th><input type="text" placeholder="Search Remarks" class="column-search form-control form-control-sm" /></th>
             </tr>
         </thead>
         <tbody>
             @if (Model.ProcurementList != null && Model.ProcurementList.Any())
             {
-                foreach (var item in Model.ProcurementList)
+                @foreach (var item in Model.ProcurementList)
                 {
-                    <tr>
+                    <tr data-id="@item.id">
                         <td>@item.id</td>
-                        <td>@item.ItemName</td>
-                        <td>@item.Quantity</td>
-                        <td>@item.Unit</td>
-                        <td>@item.Amount</td>
-                        <td>@item.VendorName</td>
-                        <td>@item.ProcuredBy</td>
-                        <td>@item.UpdatedBy</td>
-                        <td>@item.ProductType</td>
-                        <td>@item.ProcurementDateTime.ToString("dd-MMM-yyyy hh:mm tt")</td>
+
+                        <td class="editable" data-field="ItemName">@item.ItemName</td>
+                        <td class="editable" data-field="Quantity">@item.Quantity</td>
+                        <td class="editable" data-field="Unit">@item.Unit</td>
+                        <td class="editable" data-field="Amount">@item.Amount</td>
+                        <td class="editable" data-field="VendorName">@item.VendorName</td>
+                        <td class="editable" data-field="PaymentType">@item.PaymentType</td>
+                        <td class="editable" data-field="ProcuredBy">@item.ProcuredBy</td>
+                        <td class="editable" data-field="UpdatedBy">@item.UpdatedBy</td>
+                        <td class="editable" data-field="ProductType">@item.ProductType</td>
+                        <td class="editable" data-field="ProcurementDateTime">
+                            @item.ProcurementDateTime?.ToString("yyyy-MM-ddTHH:mm")
+                        </td>
+
                         <td>@item.CreatedOn.ToString("dd-MMM-yyyy hh:mm tt")</td>
-                        <td>@item.Remarks</td>
+
+                        <td class="editable" data-field="Remarks">@item.Remarks</td>
+
+                        <td>
+                            <button class="btn btn-sm btn-warning editBtn">✏️</button>
+                            <button class="btn btn-sm btn-success updateBtn d-none">💾</button>
+                        </td>
                     </tr>
                 }
             }
@@ -142,4 +187,70 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+                    var table = $('#expensesTable').DataTable({
+            orderCellsTop: true,
+            fixedHeader: true,
+            order: [[0, "desc"]]   // column index 0 (id) descending
+        });
+
+            // Apply column-wise search
+            $('#expensesTable thead tr:eq(1) th').each(function (i) {
+                $('input', this).on('keyup change', function () {
+                    if (table.column(i).search() !== this.value) {
+                        table.column(i).search(this.value).draw();
+                    }
+                });
+            });
+        });
+
+
+        $(document).on("click", ".editBtn", function () {
+
+            var row = $(this).closest("tr");
+
+            row.find(".editable").each(function () {
+
+                var text = $(this).text().trim();
+                var field = $(this).data("field");
+
+                $(this).html(`<input class="form-control form-control-sm edit-input" data-field="${field}" value="${text}" />`);
+            });
+
+            row.find(".editBtn").addClass("d-none");
+            row.find(".updateBtn").removeClass("d-none");
+        });
+
+               $(document).on("click", ".updateBtn", function () {
+
+            var row = $(this).closest("tr");
+            var id = row.data("id");
+
+            var data = {
+                id: id
+            };
+
+            row.find(".edit-input").each(function () {
+                var field = $(this).data("field");
+                data[field] = $(this).val();
+            });
+
+            data.__RequestVerificationToken = $('input[name="__RequestVerificationToken"]').val();
+
+            $.ajax({
+                url: "?handler=Update",
+                type: "POST",
+                data: data,
+                success: function () {
+                    location.reload();
+                },
+                error: function (err) {
+                    console.log(err);
+                    alert("Update failed");
+                }
+            });
+        });
+    </script>
 }

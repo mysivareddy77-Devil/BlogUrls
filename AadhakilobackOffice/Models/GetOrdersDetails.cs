@@ -29,10 +29,11 @@
         public long ItemID { get; set; }
         public required string SubCategory {  get; set; }
         public string? ImageURL { get; set; }
-
         public int Units {  get; set; }
         public required string Quantity {  get; set; }
         public decimal Price {  get; set; }
+        public decimal? SGST {  get; set; }
+        public decimal? CGST {  get; set; }
         public decimal TotalPrice {  get; set; }
     }
 }

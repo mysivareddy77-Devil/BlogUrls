@@ -13,16 +13,26 @@
 
             @if (TempData["NotificationStatus"] != null)
             {
-                <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
-                    <div id="toastNotification" class="toast show align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                if (TempData["NotificationType"] != null)
+                {
+                    var toastType = TempData["NotificationType"]?.ToString() ?? "success";
+
+                    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+                        <div id="toastNotification"
+                         class="toast show align-items-center text-white bg-@toastType border-0"
+                         role="alert" aria-live="assertive" aria-atomic="true">
+
                         <div class="d-flex">
                             <div class="toast-body">
                                 @TempData["NotificationStatus"]
                             </div>
-                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                            <button type="button"
+                                    class="btn-close btn-close-white me-2 m-auto"
+                                    data-bs-dismiss="toast"></button>
+                            </div>
                         </div>
                     </div>
-                </div>
+                }
             }
 
             <form method="post" asp-page-handler="SendNotification" id="notificationForm">
@@ -110,6 +120,7 @@
                                         <option value="Delivery Attempted, Unable to Reach Customer">Delivery Attempted, Unable to Reach Customer</option>
                                         <option value="Unable to Reach Customer">Unable to Reach Customer</option>
                                         <option value="Initial Payment Received – Order Placed">Initial Payment Received – Order Placed</option>
+                                        <option value="Initial Payment Received – Order Delivered">Initial Payment Received – Order Delivered</option>
                                         <option value="Order Delivered – Payment Pending">Order Delivered – Payment Pending</option>
                                         <option value="Test Booking Done By IT">Test Booking Done By IT</option>                                 
                                     </select>
@@ -170,6 +181,8 @@
                         <th>Product</th>
                         <th>Units</th>
                         <th>Quantity</th>
+                        <th>SGST</th>
+                        <th>CGST</th>
                         <th>Price</th>
                         <th>Total Price</th>
                     </tr>
@@ -184,6 +197,8 @@
                             <td>@item.SubCategory</td>
                             <td>@item.Units</td>
                             <td>@item.Quantity</td>
+                            <td>₹@((item.SGST ?? 0).ToString("0.00"))</td>
+                            <td>₹@((item.CGST ?? 0).ToString("0.00"))</td>
                             <td>₹@item.Price.ToString("0.00")</td>
                             <td class="fw-bold text-success">₹@item.TotalPrice.ToString("0.00")</td>
                         </tr>
@@ -201,11 +216,11 @@
                         @for (int i = 0; i < Model.BookingProducts.Count; i++)
                         {
                             <div class="row g-3 align-items-end mb-3 product-row border rounded p-3">
-                                <div class="col-md-3">
+                                <div class="col-md-2">
                                     <label class="form-label">Subcategory</label>
                                     <input asp-for="BookingProducts[@i].SubCategory" class="form-control" placeholder="e.g., Tomato" required />
                                 </div>
-                                <div class="col-md-2">
+                                <div class="col-md-1">
                                     <label class="form-label">Units</label>
                                     <input asp-for="BookingProducts[@i].Units" type="number" min="1" class="form-control" placeholder="1" required />
                                 </div>
@@ -213,6 +228,14 @@
                                     <label class="form-label">Quantity</label>
                                     <input asp-for="BookingProducts[@i].Quantity" class="form-control" placeholder="e.g., 1 kg" required />
                                 </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">CGST (₹)</label>
+                                    <input asp-for="BookingProducts[@i].CGST" type="number" step="0.01" min="0" class="form-control" placeholder="e.g., 40.00" required />
+                                </div> 
+                                <div class="col-md-2">
+                                    <label class="form-label">SGST (₹)</label>
+                                    <input asp-for="BookingProducts[@i].SGST" type="number" step="0.01" min="0" class="form-control" placeholder="e.g., 40.00" required />
+                                </div> 
                                 <div class="col-md-2">
                                     <label class="form-label">Price (₹)</label>
                                     <input asp-for="BookingProducts[@i].Price" type="number" step="0.01" min="0" class="form-control" placeholder="e.g., 40.00" required />
@@ -239,41 +262,89 @@
             </div>
         </div>
 
-        <!-- Order Pricing Summary -->
+        <!-- Order Pricing Summary --> 
         <div class="border p-3 rounded mt-3 bg-light">
             <h5 class="text-dark">Payment Summary</h5>
-            <table class="table table-bordered">
-                <tbody>
-                    <tr>
-                        <th>Item Amount</th>
-                        <td>₹@Model.getOrderDetails.OrdersDetails.ItemAmount.ToString("0.00")</td>
-                    </tr>
-                    <tr>
-                        <th>Handling Fee</th>
-                        <td>₹@Model.getOrderDetails.OrdersDetails.HandlingFee.ToString("0.00")</td>
-                    </tr>
-                    <tr>
-                        <th>Delivery Fee</th>
-                        <td>₹@Model.getOrderDetails.OrdersDetails.DeliveryFee.ToString("0.00")</td>
-                    </tr>
-                    <tr>
-                        <th>CGST</th>
-                        <td>₹@Model.getOrderDetails.OrdersDetails.CGST.ToString("0.00")</td>
-                    </tr>
-                    <tr>
-                        <th>SGST</th>
-                        <td>₹@Model.getOrderDetails.OrdersDetails.SGST.ToString("0.00")</td>
-                    </tr>
-                    <tr>
-                        <th>Discount</th>
-                        <td>₹@Model.getOrderDetails.OrdersDetails.Discount.ToString("0.00")</td>
-                    </tr>
-                    <tr class="table-success">
-                        <th>Total Amount</th>
-                        <td class="fw-bold">₹@Model.getOrderDetails.OrdersDetails.TotalAmount.ToString("0.00")</td>
-                    </tr>
-                </tbody>
-            </table>
+
+            <form method="post" asp-page-handler="UpdateCharges">
+
+                <input type="hidden" asp-for="OrderID" />
+
+                <table class="table table-bordered align-middle">
+                    <tbody>
+
+                        <tr>
+                            <th style="width:250px;">Item Amount</th>
+                            <td>
+                                ₹@Model.getOrderDetails.OrdersDetails.ItemAmount.ToString("0.00")
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Handling Fee</th>
+                            <td>
+                                <input type="number"
+                                       step="0.01"
+                                       min="0"
+                                       name="HandlingFee"
+                                       class="form-control"
+                                       value="@Model.getOrderDetails.OrdersDetails.HandlingFee" />
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Delivery Fee</th>
+                            <td>
+                                <input type="number"
+                                       step="0.01"
+                                       min="0"
+                                       name="DeliveryFee"
+                                       class="form-control"
+                                       value="@Model.getOrderDetails.OrdersDetails.DeliveryFee" />
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>CGST</th>
+                            <td>
+                                ₹@Model.getOrderDetails.OrdersDetails.CGST.ToString("0.00")
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>SGST</th>
+                            <td>
+                                ₹@Model.getOrderDetails.OrdersDetails.SGST.ToString("0.00")
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Discount</th>
+                            <td>
+                                <input type="number"
+                                       step="0.01"
+                                       min="0"
+                                       name="Discount"
+                                       class="form-control"
+                                       value="@Model.getOrderDetails.OrdersDetails.Discount" />
+                            </td>
+                        </tr>
+
+                        <tr class="table-success">
+                            <th>Total Amount</th>
+                            <td class="fw-bold">
+                                ₹@Model.getOrderDetails.OrdersDetails.TotalAmount.ToString("0.00")
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Update Charges
+                </button>
+
+            </form>
         </div>
 
         <form method="post" asp-page-handler="GenerateInvoice" class="d-inline">
@@ -346,11 +417,11 @@
             newRow.classList.add("row", "g-3", "align-items-end", "mb-3", "product-row", "border", "rounded", "p-3");
 
             newRow.innerHTML = `
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label class="form-label">Subcategory</label>
                     <input name="BookingProducts[${index}].SubCategory" class="form-control" placeholder="e.g., Tomato" required />
                 </div>
-                <div class="col-md-2">
+                <div class="col-md-1">
                     <label class="form-label">Units</label>
                     <input name="BookingProducts[${index}].Units" type="number" min="1" class="form-control" placeholder="1" required />
                 </div>
@@ -359,6 +430,14 @@
                     <input name="BookingProducts[${index}].Quantity" class="form-control" placeholder="e.g., 1 kg" required />
                 </div>
                 <div class="col-md-2">
+                    <label class="form-label">CGST (₹)</label>
+                    <input name="BookingProducts[${index}].CGST" type="number" step="0.01" min="0" class="form-control" placeholder="e.g., 40.00" required />
+                </div>
+                 <div class="col-md-2">
+                    <label class="form-label">SGST (₹)</label>
+                    <input name="BookingProducts[${index}].SGST" type="number" step="0.01" min="0" class="form-control" placeholder="e.g., 40.00" required />
+                </div>
+                 <div class="col-md-2">
                     <label class="form-label">Price (₹)</label>
                     <input name="BookingProducts[${index}].Price" type="number" step="0.01" min="0" class="form-control" placeholder="e.g., 40.00" required />
                 </div>

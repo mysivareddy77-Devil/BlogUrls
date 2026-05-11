@@ -64,8 +64,13 @@ namespace AadhakiloBackOffice.Pages
                     Priority = priority,
                     isAvailable = isAvailable
                 };
+                string agentName = User.Identity?.Name ?? "Unknown";
 
-                var status = await _apiService.PostAPI("AddCategories", newCategory);
+                CategoryRequest categoryRequest = new CategoryRequest();
+                categoryRequest.AgentName = agentName;
+                categoryRequest.Categories = newCategory;
+
+                var status = await _apiService.PostAPI("AddCategories", categoryRequest);
             }
             catch (Exception ex)
             {
@@ -106,7 +111,13 @@ namespace AadhakiloBackOffice.Pages
                     isAvailable = isAvailable
                 };
 
-                var status = await _apiService.PostAPI("UpdateCategories", updatedCategory);
+                string agentName = User.Identity?.Name ?? "Unknown";
+
+                CategoryRequest categoryRequest = new CategoryRequest();
+                categoryRequest.AgentName = agentName;
+                categoryRequest.Categories = updatedCategory;
+
+                var status = await _apiService.PostAPI("UpdateCategories", categoryRequest);
 
                 await LoadCategories();
             }

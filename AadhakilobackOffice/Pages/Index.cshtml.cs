@@ -19,7 +19,7 @@ namespace AadhakiloBackOffice.Pages
         public DateTime ToDate { get; set; }
 
         [BindProperty]
-        public string? DeliveryStatus { get; set; }
+        public List<string> DeliveryStatus { get; set; } = new();
         public string Message { get; set; } = string.Empty;
         public List<GetOrders> getOrders { get; set; } = new();
 
@@ -52,7 +52,9 @@ namespace AadhakiloBackOffice.Pages
         {
             string fromDate = FromDate.ToString("yyyy-MM-dd");
             string toDate = ToDate.ToString("yyyy-MM-dd");
-            string deliveryStatus = DeliveryStatus ?? ""; // Use the bound value
+            string deliveryStatus = DeliveryStatus != null && DeliveryStatus.Any()
+    ? string.Join(",", DeliveryStatus)
+    : ""; // Use the bound value
 
             getOrders = await GetOrders(fromDate, toDate, deliveryStatus);
 

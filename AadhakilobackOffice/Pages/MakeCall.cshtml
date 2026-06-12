@@ -1,0 +1,49 @@
+﻿@page
+@model AadhakilobackOffice.Pages.MakeCallModel
+@{
+    ViewData["Title"] = "Make Call";
+}
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h3 class="mb-4">Make a Call</h3>
+
+        <form method="post">
+
+            <div class="row align-items-end">
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">From Number</label>
+                    <input type="text"
+                           class="form-control"
+                           asp-for="FromNumber"
+                           placeholder="Agent Phone Number"
+                           />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">To Number</label>
+                    <input type="text"
+                           class="form-control"
+                           asp-for="ToNumber"
+                           placeholder="Customer Phone Number" />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <button type="submit" class="btn btn-primary w-100">
+                        Make Call
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert alert-info mt-3">
+                @Model.Message
+            </div>
+        }
+    </div>
+</div>

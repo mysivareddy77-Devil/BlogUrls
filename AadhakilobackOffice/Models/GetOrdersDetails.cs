@@ -15,6 +15,7 @@
         public decimal SGST { get; set; }
         public decimal Discount { get; set; }
         public decimal TotalAmount { get; set; }
+        public decimal? PaidAmount { get; set; }
         public string? PaymentTransID { get; set; }
         public string? DeliveryTime { get; set; }
         public string? SelectedAddress { get; set; }
@@ -22,6 +23,8 @@
         public string? Source { get; set; }
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
+        public decimal? roundOff { get; set; }
+
     }
 
     public class OrderProducts
@@ -31,9 +34,11 @@
         public string? ImageURL { get; set; }
         public int Units {  get; set; }
         public required string Quantity {  get; set; }
-        public decimal Price {  get; set; }
+        public string? HSNCode { get; set; }
+        public decimal? GSTPercentage { get; set; }
         public decimal? SGST {  get; set; }
         public decimal? CGST {  get; set; }
+        public decimal Price { get; set; }
         public decimal TotalPrice {  get; set; }
     }
 }

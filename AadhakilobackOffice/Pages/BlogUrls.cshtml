@@ -1,0 +1,328 @@
+@* @page
+@model AadhakiloBackOffice.Pages.BlogUrlsModel
+@{
+    ViewData["Title"] = "Blog URLs";
+}
+
+<h2 class="mb-3">Blog URLs</h2>
+
+@if (Model.BlogUrlsList == null || !Model.BlogUrlsList.Any())
+{
+    <div class="alert alert-warning">
+        No blog URLs found.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Sub Category ID</th>
+                <th>Blog Name</th>
+                <th>Blog URL</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.BlogUrlsList)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.subCategoryID</td>
+                    <td>@item.blogName</td>
+                    <td>
+                        <a href="@item.blogUrl" target="_blank">
+                            @item.blogUrl
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+} *@
+
+@page
+@model AadhakiloBackOffice.Pages.BlogUrlsModel
+
+@{
+    ViewData["Title"] = "Blog URLs";
+    int editId = ViewData["EditId"] as int? ?? -1;
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-center mb-4">Blog URLs</h2>
+
+        @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @Model.SuccessMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @Model.ErrorMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+        <!-- ================= ADD FORM ================= -->
+  <form method="post" asp-page-handler="Add"  id="addBlogForm">
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-3">
+    <input asp-for="NewBlog.subCategoryID"
+           class="form-control"
+           placeholder="SubCategory ID"
+           type="number"
+           min="1"
+           max="1000"
+           required />
+
+    <div class="invalid-feedback">
+        ❗ Value must be between 1 and 1000.
+    </div>
+</div>
+<div class="col-md-3">
+
+    <!-- Blog Name input field -->
+    <input asp-for="NewBlog.blogName"
+           id="NewBlog_blogName"
+           class="form-control"
+           placeholder="Blog Name"
+           required
+           oninvalid="validateBlogName()"
+           oninput="validateBlogName()" />
+
+    <div class="invalid-feedback">
+        ❗ Blog name validation failed.
+    </div>
+
+</div>
+
+<div class="col-md-4">
+    <input asp-for="NewBlog.blogUrl"
+           id="NewBlog_blogUrl"
+           class="form-control"
+           placeholder="https://blog.aadhakilo.com/blog-name/"
+           required
+           oninvalid="this.setCustomValidity('Please enter a valid URL (e.g., https://blog.aadhakilo.com/blog-name)')"
+           oninput="this.setCustomValidity('')" />
+
+    <div class="invalid-feedback">
+        ❗ Please enter a valid URL (e.g., https://blog.aadhakilo.com/blog-name)
+    </div>
+</div>                <div class="col-md-2">
+                    <button type="submit" class="btn btn-success w-100">
+                        Add
+                    </button>
+                </div>
+
+            </div>
+        </form>
+
+        <!-- ================= TABLE ================= -->
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>SubCategory</th>
+                    <th>Blog Name</th>
+                    <th>Blog URL</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model.BlogUrlsList)
+                {
+                    <tr>
+
+                        <!-- ================= EDIT MODE ================= -->
+                        @if (editId == item.Id)
+                        {
+                            <form method="post" asp-page-handler="Update">
+
+                                <td>@item.Id</td>
+
+                                <td>
+                                    <input name="EditBlog.subCategoryID"
+                                           value="@item.subCategoryID"
+                                           class="form-control" />
+                                </td>
+
+                                <td>
+                                    <input name="EditBlog.blogName"
+                                           value="@item.blogName"
+                                           class="form-control" />
+                                </td>
+
+                                <td>
+                                    <input name="EditBlog.blogUrl"
+                                           value="@item.blogUrl"
+                                           class="form-control" />
+                                </td>
+
+                                <input type="hidden"
+                                       name="EditBlog.Id"
+                                       value="@item.Id" />
+
+                                <td>
+                                    <button type="submit"
+                                            class="btn btn-primary btn-sm">
+                                        Update
+                                    </button>
+                                </td>
+
+                            </form>
+                        }
+
+                        
+                        else
+                        {
+                            <td>@item.Id</td>
+                            <td>@item.subCategoryID</td>
+                            <td>@item.blogName</td>
+                            <td>
+                                <a href="@item.blogUrl" target="_blank">
+                                    @item.blogUrl
+                                </a>
+                            </td>
+
+                            <td>
+
+                                <!-- EDIT BUTTON -->
+                                <form method="post" asp-page-handler="Edit" class="d-inline">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button class="btn btn-warning btn-sm">
+                                        ✏️
+                                    </button>
+                                </form>
+
+                            </td>
+                        }
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+<script>
+
+    // Save scroll position before page reload
+    document.querySelectorAll("form").forEach(form => {
+        form.addEventListener("submit", () => {
+            localStorage.setItem("scrollY", window.scrollY);
+        });
+    });
+
+    // Restore scroll position after page reload
+    window.addEventListener("load", () => {
+        const y = localStorage.getItem("scrollY");
+
+        if (y) {
+            window.scrollTo(0, parseInt(y));
+            localStorage.removeItem("scrollY");
+        }
+    });
+
+</script>
+
+<script>
+
+    // Auto add https:// when user leaves URL textbox
+    document.getElementById("NewBlog_blogUrl")
+        .addEventListener("blur", function () {
+
+            let url = this.value.trim();
+
+            if (url &&
+                !url.startsWith("http://") &&
+                !url.startsWith("https://")) {
+
+                this.value = "https://" + url;
+            }
+        });
+
+
+    // Validates Blog Name field before form submission
+    // Empty check
+    // Length validation (2-50 characters)
+   // Letters and spaces only validation
+   // Shows custom validation messages instead of browser default messages
+    function validateBlogName() {
+
+    // Get Blog Name input field
+    const input = document.getElementById("NewBlog_blogName");
+
+    // Remove extra spaces from beginning and end
+    const value = input.value.trim();
+
+    // Validation 1: Check if field is empty
+    if (value === "") {
+        input.setCustomValidity("Blog name cannot be empty.");
+    }
+
+    // Validation 2: Check minimum and maximum length
+    else if (value.length < 2 || value.length > 50) {
+        input.setCustomValidity("Blog name must be between 2 and 50 characters.");
+    }
+
+    // Validation 3: Allow only letters and spaces
+    else if (!/^[A-Za-z\s]+$/.test(value)) {
+        input.setCustomValidity("Blog name must contain letters and spaces only.");
+    }
+
+    // Validation Passed: Clear previous error message
+    else {
+        input.setCustomValidity("");
+    }
+
+    // Show message immediately
+    input.reportValidity();
+}
+
+
+    // Validate Blog URL before submit
+document.getElementById("addBlogForm")
+    .addEventListener("submit", function (e) {
+
+        const urlInput = document.getElementById("NewBlog_blogUrl");
+        const url = urlInput.value.trim();
+
+        // Allow only Aadhakilo blog URLs
+        const regex = /^https:\/\/blog\.aadhakilo\.com\/.+$/;
+
+        if (!regex.test(url)) {
+
+            urlInput.setCustomValidity(
+                "URL must be in the format https://blog.aadhakilo.com/blog-name"
+            );
+
+            urlInput.reportValidity();
+
+            e.preventDefault();
+            return false;
+        }
+
+        urlInput.setCustomValidity("");
+    });
+
+</script>
+
+}

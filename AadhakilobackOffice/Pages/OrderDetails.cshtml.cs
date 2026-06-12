@@ -27,6 +27,26 @@ namespace AadhakiloBackOffice.Pages
         [BindProperty]
         [Required(ErrorMessage = "At least one product must be added")]
         [MinLength(1, ErrorMessage = "At least one product must be added")]
+
+        public int ProductId { get; set; }
+
+        [BindProperty]
+        public string SubCategory { get; set; }
+
+        [BindProperty]
+        public int Units { get; set; }
+
+        [BindProperty]
+        public string Quantity { get; set; }
+
+        [BindProperty]
+        public decimal Price { get; set; }
+
+        [BindProperty]
+        public decimal SGST { get; set; }
+
+        [BindProperty]
+        public decimal CGST { get; set; }
         public List<BookingProduct> BookingProducts { get; set; } = new List<BookingProduct>
         {
             new BookingProduct() // start with one empty product row
@@ -47,6 +67,10 @@ namespace AadhakiloBackOffice.Pages
 
         [BindProperty]
         public decimal Discount { get; set; }
+        [BindProperty]
+        public decimal PaidAmount { get; set; }
+        [BindProperty]
+        public decimal Due { get; set; }
         public OrderDetailsModel(APIService apiService)
         {
             _apiService = apiService;
@@ -134,6 +158,14 @@ namespace AadhakiloBackOffice.Pages
                 {
                     PropertyNameCaseInsensitive = true
                 });
+
+                if (getOrderDetails.OrdersDetails.PaidAmount != null)
+                {
+                    if (getOrderDetails.OrdersDetails.PaidAmount > 0)
+                    {
+                        Due = getOrderDetails.OrdersDetails.TotalAmount - getOrderDetails.OrdersDetails.PaidAmount ?? 0;
+                    }
+                }
 
                 if (getOrderDetails != null)
                 {
@@ -229,6 +261,7 @@ namespace AadhakiloBackOffice.Pages
                 CGST = totalCGST,
                 SGST = totalSGST,
                 Discount = Discount,
+                PaidAmount= PaidAmount,
                 TotalAmount = totalAmount
             };
 
@@ -389,71 +422,44 @@ namespace AadhakiloBackOffice.Pages
             return RedirectToPage(new { OrderID });
         }
 
-        //   public async Task<IActionResult> OnPostGenerateInvoiceAsync(
-        //[FromServices] RazorViewToStringRenderer renderer)
-        //   {
-        //       await GetOrdersDetails();
+        public async Task<IActionResult> OnPostUpdateProductAsync()
+        {
+            try
+            {
+                var payload = new
+                {
+                    id = ProductId,
+                    SubCategory = SubCategory,
+                    Units = Units,
+                    Quantity = Quantity,
+                    Price = Price,
+                    SGST = SGST,
+                    CGST = CGST,
+                    TotalPrice = Units * Price
+                };
 
-        //       // ❌ Order not delivered
-        //       if (getOrderDetails.OrdersDetails.DeliveryStatus != "Order Delivered")
-        //       {
-        //           TempData["NotificationStatus"] = "Invoice can be generated only after the order is delivered.";
-        //           TempData["NotificationType"] = "danger";
-        //           return RedirectToPage(new { OrderID });
-        //       }
+                await _apiService.PostAPI("UpdateBookingProduct", payload);
 
-        //       // ❌ Invoice ID not available
-        //       if (getOrderDetails.InvoiceID <= 0)
-        //       {
-        //           TempData["NotificationStatus"] = "Invoice is not available for this order yet.";
-        //           TempData["NotificationType"] = "warning";
-        //           return RedirectToPage(new { OrderID });
-        //       }
+                TempData["NotificationStatus"] =
+                    "Product updated successfully!";
+                TempData["NotificationType"] = "success";
 
-        //       // ✅ Generate invoice (no toast, direct download)
-        //       var html = await renderer.RenderViewToStringAsync(
-        //           "/Pages/Invoice.cshtml", getOrderDetails);
+                return RedirectToPage(new { OrderID });
+            }
+            catch
+            {
+                TempData["NotificationStatus"] =
+                    "Failed to update product.";
+                TempData["NotificationType"] = "danger";
 
-        //       using var playwright = await Playwright.CreateAsync();
-        //       await using var browser = await playwright.Chromium.LaunchAsync(
-        //           new BrowserTypeLaunchOptions
-        //           {
-        //               Headless = true,
-        //               Args = new[]
-        //               {
-        //           "--no-sandbox",
-        //           "--disable-setuid-sandbox",
-        //           "--disable-dev-shm-usage"
-        //               }
-        //           });
-
-        //       var page = await browser.NewPageAsync();
-        //       await page.SetContentAsync(html, new PageSetContentOptions
-        //       {
-        //           WaitUntil = WaitUntilState.NetworkIdle
-        //       });
-
-        //       var pdf = await page.PdfAsync(new PagePdfOptions
-        //       {
-        //           Format = "A4",
-        //           PrintBackground = true
-        //       });
-
-        //       return File(pdf, "application/pdf", $"Invoice_{OrderID}.pdf");
-        //   }
-
+                return RedirectToPage(new { OrderID });
+            }
+        }
+       
         public async Task<IActionResult> OnPostGenerateInvoiceAsync()
         {
             await GetOrdersDetails();
-
-            // ❌ Order not delivered
-            if (getOrderDetails.OrdersDetails.DeliveryStatus != "Order Delivered")
-            {
-                TempData["NotificationStatus"] = "Invoice can be generated only after the order is delivered.";
-                TempData["NotificationType"] = "danger";
-                return RedirectToPage(new { OrderID });
-            }
-
+           
             // ❌ Invoice ID not available
             if (getOrderDetails.InvoiceID <= 0)
             {
@@ -465,8 +471,8 @@ namespace AadhakiloBackOffice.Pages
             // ✅ Generate PDF using QuestPDF
             QuestPDF.Settings.License = LicenseType.Community;
 
-            var document = new InvoiceDocument(getOrderDetails);
-            var pdfBytes = document.GeneratePdf();
+            // ✅ Generate PDF
+            byte[] pdfBytes = await InvoiceService.GenerateInvoicePdf(getOrderDetails);
 
             return File(pdfBytes, "application/pdf", $"Invoice_{OrderID}.pdf");
         }

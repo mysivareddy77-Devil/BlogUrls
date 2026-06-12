@@ -10,14 +10,14 @@ var builder = WebApplication.CreateBuilder(args);
 // ====================
 // 1. Load from Azure Key Vault
 // ====================
-string keyVaultUrl = builder.Configuration["VaultKey"];
-if (!string.IsNullOrEmpty(keyVaultUrl))
-{
-    builder.Configuration.AddAzureKeyVault(
-        new Uri(keyVaultUrl),
-        new DefaultAzureCredential()
-    );
-}
+// string keyVaultUrl = builder.Configuration["VaultKey"];
+// if (!string.IsNullOrEmpty(keyVaultUrl))
+// {
+//     builder.Configuration.AddAzureKeyVault(
+//         new Uri(keyVaultUrl),
+//         new DefaultAzureCredential()
+//     );
+// }
 
 // ====================
 // 2. Get connection string
@@ -56,7 +56,7 @@ builder.Services.AddRazorPages();
 builder.Services.AddScoped<APIService>();
 builder.Services.AddScoped<RazorViewToStringRenderer>();
 builder.Services.AddControllersWithViews();
-
+builder.Services.AddHttpClient();
 var app = builder.Build();
 
 // ====================
@@ -107,7 +107,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();

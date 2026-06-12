@@ -4,7 +4,9 @@
 @{
     ViewData["Title"] = "Our Orders";
 }
-
+<!-- Choices.js CSS -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
 <style>
     body {
         background: #f4f7fb;
@@ -139,6 +141,31 @@
         font-weight: 500;
     }
 
+    .choices {
+        width: 100%;
+    }
+
+    .choices__inner {
+        min-height: 45px;
+        border-radius: 0 10px 10px 0 !important;
+        border: 1px solid #dfe6ee !important;
+        padding: 5px 10px !important;
+    }
+
+    .choices__list--dropdown,
+    .choices__list[aria-expanded] {
+        top: 100% !important;
+        bottom: auto !important;
+        margin-top: 5px;
+        z-index: 9999;
+    }
+
+    .is-open .choices__list--dropdown,
+    .is-open .choices__list[aria-expanded] {
+        top: 100% !important;
+        bottom: auto !important;
+    }
+
     @@media(max-width:768px) {
         .filter-section .d-flex {
             flex-direction: column;
@@ -199,153 +226,42 @@
                                required />
                     </div>
 
-                    <div class="input-group" style="min-width:320px; max-width:400px;">
+                    <!-- Delivery Status Multi Select -->
+                    <div class="input-group" style="min-width:320px; max-width:500px;">
                         <label for="deliveryStatus" class="input-group-text">
                             <i class="bi bi-truck me-1"></i> Status
                         </label>
 
                         <select name="DeliveryStatus"
                                 id="deliveryStatus"
-                                class="form-select">
+                                class="form-select"
+                                multiple>
 
-                            <option value="">-- All --</option>
-
-                            @if (Model.DeliveryStatus == "Order Placed")
-                            {
-                                <option value="Order Placed" selected>Order Placed</option>
-                            }
-                            else
-                            {
-                                <option value="Order Placed">Order Placed</option>
-                            }
-
-                            @if (Model.DeliveryStatus == "Order Delivered")
-                            {
-                                <option value="Order Delivered" selected>Order Delivered</option>
-                            }
-                            else
-                            {
-                                <option value="Order Delivered">Order Delivered</option>
-                            }
-
-                            @if (Model.DeliveryStatus == "Payment Failed")
-                            {
-                                <option value="Payment Failed" selected>Payment Failed</option>
-                            }
-                            else
-                            {
-                                <option value="Payment Failed">Payment Failed</option>
-                            }
-
-                            @if (Model.DeliveryStatus == "Payment Intiated")
-                            {
-                                <option value="Payment Intiated" selected>Payment Intiated</option>
-                            }
-                            else
-                            {
-                                <option value="Payment Intiated">Payment Intiated</option>
-                            }
-
-                            @if (Model.DeliveryStatus == "Refunded")
-                            {
-                                <option value="Refunded" selected>Refunded</option>
-                            }
-                            else
-                            {
-                                <option value="Refunded">Refunded</option>
-                            }
-
-                            @if (Model.DeliveryStatus == "Refund In Progress")
-                            {
-                                <option value="Refund In Progress" selected>Refund In Progress</option>
-                            }
-                            else
-                            {
-                                <option value="Refund In Progress">Refund In Progress</option>
-                            }
-
-                            @if (Model.DeliveryStatus == "Cancelled")
-                            {
-                                <option value="Cancelled" selected>Cancelled</option>
-                            }
-                            else
-                            {
-                                <option value="Cancelled">Cancelled</option>
-                            }
-
-                            @if (Model.DeliveryStatus == "Delivery Attempted, Unable to Reach Customer")
-                            {
-                                <option value="Delivery Attempted, Unable to Reach Customer" selected>
-                                    Delivery Attempted, Unable to Reach Customer
-                                </option>
-                            }
-                            else
-                            {
-                                <option value="Delivery Attempted, Unable to Reach Customer">
-                                    Delivery Attempted, Unable to Reach Customer
-                                </option>
-                            }
-
-                            @if (Model.DeliveryStatus == "Unable to Reach Customer")
-                            {
-                                <option value="Unable to Reach Customer" selected>Unable to Reach Customer</option>
-                            }
-                            else
-                            {
-                                <option value="Unable to Reach Customer">Unable to Reach Customer</option>
-                            }
-
-                            @if (Model.DeliveryStatus == "Initial Payment Received – Order Placed")
-                            {
-                                <option value="Initial Payment Received – Order Placed" selected>
-                                    Initial Payment Received – Order Placed
-                                </option>
-                            }
-                            else
-                            {
-                                <option value="Initial Payment Received – Order Placed">
-                                    Initial Payment Received – Order Placed
-                                </option>
-                            }
-
-                            @if (Model.DeliveryStatus == "Initial Payment Received – Order Delivered")
-                            {
-                                <option value="Initial Payment Received – Order Delivered" selected>
-                                    Initial Payment Received – Order Delivered
-                                </option>
-                            }
-                            else
-                            {
-                                <option value="Initial Payment Received – Order Delivered">
-                                    Initial Payment Received – Order Delivered
-                                </option>
-                            }
-
-                            @if (Model.DeliveryStatus == "Order Delivered – Payment Pending")
-                            {
-                                <option value="Order Delivered – Payment Pending" selected>
-                                    Order Delivered – Payment Pending
-                                </option>
-                            }
-                            else
-                            {
-                                <option value="Order Delivered – Payment Pending">
-                                    Order Delivered – Payment Pending
-                                </option>
-                            }
-
-                            @if (Model.DeliveryStatus == "Test Booking Done By IT")
-                            {
-                                <option value="Test Booking Done By IT" selected>
-                                    Test Booking Done By IT
-                                </option>
-                            }
-                            else
-                            {
-                                <option value="Test Booking Done By IT">
-                                    Test Booking Done By IT
-                                </option>
-                            }
+                            <option value="Order Placed">Order Placed</option>
+                            <option value="Order Delivered">Order Delivered</option>
+                            <option value="Payment Failed">Payment Failed</option>
+                            <option value="Payment Intiated">Payment Intiated</option>
+                            <option value="Refunded">Refunded</option>
+                            <option value="Refund In Progress">Refund In Progress</option>
+                            <option value="Cancelled">Cancelled</option>
+                            <option value="Delivery Attempted, Unable to Reach Customer">
+                                Delivery Attempted, Unable to Reach Customer
+                            </option>
+                            <option value="Unable to Reach Customer">
+                                Unable to Reach Customer
+                            </option>
+                            <option value="Initial Payment Received – Order Placed">
+                                Initial Payment Received – Order Placed
+                            </option>
+                            <option value="Initial Payment Received – Order Delivered">
+                                Initial Payment Received – Order Delivered
+                            </option>
+                            <option value="Order Delivered – Payment Pending">
+                                Order Delivered – Payment Pending
+                            </option>
+                            <option value="Test Booking Done By IT">
+                                Test Booking Done By IT
+                            </option>
 
                         </select>
                     </div>
@@ -501,3 +417,23 @@
     </div>
 
 </div>
+
+<!-- Choices.js -->
+<script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const element = document.getElementById('deliveryStatus');
+
+        new Choices(element, {
+            removeItemButton: true,
+            searchEnabled: true,
+            placeholder: true,
+            placeholderValue: 'Select delivery status',
+            shouldSort: false,
+            position: 'bottom'
+        });
+
+    });
+</script>

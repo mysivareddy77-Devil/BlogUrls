@@ -9,6 +9,8 @@ namespace AadhakiloBackOffice.Services
     public class APIService
     {
         public string Host { get; private set; }
+        public string LocalHost { get; private set; }
+
         public string APICred { get; private set; }
 
         private readonly IConfiguration _configuration;
@@ -18,6 +20,7 @@ namespace AadhakiloBackOffice.Services
         {
             _configuration = configuration;
             Host = _configuration["BaseURL:Host"];
+            LocalHost = _configuration["BaseURL:LocalHost"];
             APICred = _configuration["BaseURL:APICred"];
 
         }
@@ -26,10 +29,10 @@ namespace AadhakiloBackOffice.Services
         {
             try
             {
-                JwtToken = await GetToken();
+                //JwtToken = await GetToken();
 
                 using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
-                string url = $"{Host}{endpoint}";
+                string url = $"{LocalHost}{endpoint}";
 
                 // ✅ Add JWT Token to request header
                 if (!string.IsNullOrEmpty(JwtToken))
@@ -42,7 +45,7 @@ namespace AadhakiloBackOffice.Services
 
                 return await response.Content.ReadAsStringAsync();
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 return string.Empty;
             }
@@ -54,7 +57,7 @@ namespace AadhakiloBackOffice.Services
             {
                 JwtToken = await GetToken();
 
-                string url = $"{Host}{endpoint}";
+                string url = $"{LocalHost}{endpoint}";
 
                 using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
 
@@ -71,7 +74,7 @@ namespace AadhakiloBackOffice.Services
 
                 return await response.Content.ReadAsStringAsync();
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 return string.Empty;
             }
@@ -79,7 +82,7 @@ namespace AadhakiloBackOffice.Services
 
         public async Task<string> GetToken()
         {
-            string url = $"{Host}AadhakiloBackOffice/login";
+            string url = $"{LocalHost}AadhakiloBackOffice/login";
 
             string base64Credentials = APICred;
 
@@ -108,7 +111,7 @@ namespace AadhakiloBackOffice.Services
                 }
             }
             catch (Exception ex)
-            {              
+            {
                 // Optionally log the exception
                 return "";
             }

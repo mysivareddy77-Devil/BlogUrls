@@ -1,0 +1,1266 @@
+[
+  {
+    "ContainingType": "Program\u002B\u003C\u003Ec",
+    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_1",
+    "RelativePath": "",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.String",
+        "MediaTypes": [
+          "text/plain"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloJWTEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloJWTEndPoint\u003Eb__0_0",
+    "RelativePath": "AadhakiloBackOffice/Login",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloPartnerEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloPartnerEndPoint\u003Eb__0_5",
+    "RelativePath": "AadhakiloPartner/connect-call",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "connectCallRequest",
+        "Type": "AadhakiloBackOfficeAPI.Entities.ConnectCallRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloPartnerEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloPartnerEndPoint\u003Eb__0_7",
+    "RelativePath": "AadhakiloPartner/Credentials",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloPartnerEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloPartnerEndPoint\u003Eb__0_3",
+    "RelativePath": "AadhakiloPartner/GetOrdersPlaced",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloPartnerEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloPartnerEndPoint\u003Eb__0_4",
+    "RelativePath": "AadhakiloPartner/GetOrdersPlacedProducts/{OrderID}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "OrderID",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloPartnerEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloPartnerEndPoint\u003Eb__0_0",
+    "RelativePath": "AadhakiloPartner/LoginOTP",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "loginOTPRequest",
+        "Type": "AadhakiloBackOfficeAPI.Entities.LoginOTPRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloPartnerEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloPartnerEndPoint\u003Eb__0_8",
+    "RelativePath": "AadhakiloPartner/UpdateDeliveryStatusPartner",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "AadhakiloBackOfficeAPI.Entities.UpdateDeliveryStatusPartnerReq",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloPartnerEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloPartnerEndPoint\u003Eb__0_6",
+    "RelativePath": "AadhakiloPartner/upload-delivery-image",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "AadhakiloBackOfficeAPI.Entities.ImageUploadRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloPartnerEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloPartnerEndPoint\u003Eb__0_1",
+    "RelativePath": "AadhakiloPartner/ValidateOTP",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "loginOTPRequest",
+        "Type": "AadhakiloBackOfficeAPI.Entities.validateOTPRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloPartnerEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloPartnerEndPoint\u003Eb__0_2",
+    "RelativePath": "AadhakiloPartner/ValidateUser",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "AadhakiloBackOfficeAPI.Entities.ValidUserRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_30",
+    "RelativePath": "AddBooking",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "AadhakiloBackOfficeAPI.Entities.AddBookingRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Microsoft.AspNetCore.Http.HttpValidationProblemDetails",
+        "MediaTypes": [
+          "application/problem\u002Bjson"
+        ],
+        "StatusCode": 400
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_31",
+    "RelativePath": "AddBookingProduct",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "System.Collections.Generic.List\u00601[[AadhakiloBackOfficeAPI.Entities.BookingProduct, AadhakiloBackOfficeAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Microsoft.AspNetCore.Http.HttpValidationProblemDetails",
+        "MediaTypes": [
+          "application/problem\u002Bjson"
+        ],
+        "StatusCode": 400
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_5",
+    "RelativePath": "AddCategories",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "categories",
+        "Type": "AadhakiloBackOfficeAPI.Entities.CategoryRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Microsoft.AspNetCore.Http.HttpValidationProblemDetails",
+        "MediaTypes": [
+          "application/problem\u002Bjson"
+        ],
+        "StatusCode": 400
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_20",
+    "RelativePath": "AddCoupons",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "coupons",
+        "Type": "AadhakiloBackOfficeAPI.Entities.Coupons",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_15",
+    "RelativePath": "AddPinCodes",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "operatedPinCodes",
+        "Type": "AadhakiloBackOfficeAPI.Entities.OperatedPinCodes",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_8",
+    "RelativePath": "AddSubCategories",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "subCategories",
+        "Type": "AadhakiloBackOfficeAPI.Entities.SubCategoriesRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Microsoft.AspNetCore.Http.HttpValidationProblemDetails",
+        "MediaTypes": [
+          "application/problem\u002Bjson"
+        ],
+        "StatusCode": 400
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_11",
+    "RelativePath": "AddSubCategoryDetails",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "AadhakiloBackOfficeAPI.Entities.SubCategoriesDetailsRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Microsoft.AspNetCore.Http.HttpValidationProblemDetails",
+        "MediaTypes": [
+          "application/problem\u002Bjson"
+        ],
+        "StatusCode": 400
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloBulkEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloBulkEndPoint\u003Eb__0_1",
+    "RelativePath": "Bulk/AddCategoriesBulk",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "categories",
+        "Type": "AadhakiloBackOfficeAPI.Entities.Categories",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloBulkEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloBulkEndPoint\u003Eb__0_10",
+    "RelativePath": "Bulk/AddPinCodesBulk",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "operatedPinCodes",
+        "Type": "AadhakiloBackOfficeAPI.Entities.OperatedPinCodes",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloBulkEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloBulkEndPoint\u003Eb__0_4",
+    "RelativePath": "Bulk/AddSubCategoriesBulk",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "subCategories",
+        "Type": "AadhakiloBackOfficeAPI.Entities.SubCategories",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloBulkEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloBulkEndPoint\u003Eb__0_7",
+    "RelativePath": "Bulk/AddSubCategoryDetailsBulk",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "subCategoriesDetails",
+        "Type": "AadhakiloBackOfficeAPI.Entities.SubCategoriesDetails",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloBulkEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloBulkEndPoint\u003Eb__0_0",
+    "RelativePath": "Bulk/GetCategoriesBulk",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloBulkEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloBulkEndPoint\u003Eb__0_9",
+    "RelativePath": "Bulk/GetPinCodesBulk",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloBulkEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloBulkEndPoint\u003Eb__0_3",
+    "RelativePath": "Bulk/GetSubCategoriesBulk",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloBulkEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloBulkEndPoint\u003Eb__0_6",
+    "RelativePath": "Bulk/GetSubCategoryDetailsBulk",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloBulkEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloBulkEndPoint\u003Eb__0_2",
+    "RelativePath": "Bulk/UpdateCategoriesBulk",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "categories",
+        "Type": "AadhakiloBackOfficeAPI.Entities.Categories",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloBulkEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloBulkEndPoint\u003Eb__0_11",
+    "RelativePath": "Bulk/UpdatePinCodesBulk",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "operatedPinCodes",
+        "Type": "AadhakiloBackOfficeAPI.Entities.OperatedPinCodes",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloBulkEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloBulkEndPoint\u003Eb__0_5",
+    "RelativePath": "Bulk/UpdateSubCategoriesBulk",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "subCategories",
+        "Type": "AadhakiloBackOfficeAPI.Entities.SubCategories",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloBulkEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloBulkEndPoint\u003Eb__0_8",
+    "RelativePath": "Bulk/UpdateSubCategoryDetailsBulk",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "subCategoriesDetails",
+        "Type": "AadhakiloBackOfficeAPI.Entities.SubCategoriesDetails",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_3",
+    "RelativePath": "DailyDemand",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_32",
+    "RelativePath": "GetBookingProducts",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_4",
+    "RelativePath": "GetCategories",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_19",
+    "RelativePath": "GetCoupons",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_29",
+    "RelativePath": "GetDistinctItems",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_24",
+    "RelativePath": "GetNotes/{OrderID}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "OrderID",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_0",
+    "RelativePath": "GetOrders",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "AadhakiloBackOfficeAPI.Entities.GetOrdersDateRangeReq",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_2",
+    "RelativePath": "GetOrdersDetails/{OrderID}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "OrderID",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_34",
+    "RelativePath": "GetPartnerDeliverySummary",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "AadhakiloBackOfficeAPI.Entities.PartnerDeliverySummaryRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_14",
+    "RelativePath": "GetPinCodes",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_27",
+    "RelativePath": "GetProcurement",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_7",
+    "RelativePath": "GetSubCategories",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_10",
+    "RelativePath": "GetSubCategoryDetails",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_13",
+    "RelativePath": "GetUsers",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_25",
+    "RelativePath": "GetWhatsappInboxMessage",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Program\u002B\u003C\u003Ec",
+    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_2",
+    "RelativePath": "health",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_35",
+    "RelativePath": "InsertErrorLog",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "AadhakiloBackOfficeAPI.Entities.ErrorLog",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_23",
+    "RelativePath": "InsertNotes",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "note",
+        "Type": "AadhakiloBackOfficeAPI.Entities.Note",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_26",
+    "RelativePath": "InsertProcurement",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "procure",
+        "Type": "AadhakiloBackOfficeAPI.Entities.Expenses",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_22",
+    "RelativePath": "RazorPayPaymentStatus/{OrderID}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "OrderID",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Microsoft.AspNetCore.Http.HttpValidationProblemDetails",
+        "MediaTypes": [
+          "application/problem\u002Bjson"
+        ],
+        "StatusCode": 400
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_17",
+    "RelativePath": "SendOrderDetails",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "sendCommunicationRequest",
+        "Type": "AadhakiloBackOfficeAPI.Entities.SendCommunicationRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_18",
+    "RelativePath": "SendWhatsappMessage",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "sendWhatsappMessageRequest",
+        "Type": "AadhakiloBackOfficeAPI.Entities.SendWhatsappMessageRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_37",
+    "RelativePath": "UpdateBookingProduct",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "AadhakiloBackOfficeAPI.Entities.UpdateBookingProductRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_6",
+    "RelativePath": "UpdateCategories",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "categories",
+        "Type": "AadhakiloBackOfficeAPI.Entities.CategoryRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Microsoft.AspNetCore.Http.HttpValidationProblemDetails",
+        "MediaTypes": [
+          "application/problem\u002Bjson"
+        ],
+        "StatusCode": 400
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_21",
+    "RelativePath": "UpdateCoupons",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "coupons",
+        "Type": "AadhakiloBackOfficeAPI.Entities.Coupons",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_1",
+    "RelativePath": "UpdateDeliveryStatus",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "AadhakiloBackOfficeAPI.Entities.UpdateDeliveryStatusReq",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_33",
+    "RelativePath": "UpdateNetPrice",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "AadhakiloBackOfficeAPI.Entities.BookingProductNetPrice",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_36",
+    "RelativePath": "UpdateOrderAmounts",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "AadhakiloBackOfficeAPI.Entities.UpdateOrderAmountsRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_16",
+    "RelativePath": "UpdatePinCodes",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "operatedPinCodes",
+        "Type": "AadhakiloBackOfficeAPI.Entities.OperatedPinCodes",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_28",
+    "RelativePath": "UpdateProcurement",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "procure",
+        "Type": "AadhakiloBackOfficeAPI.Entities.Expenses",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_9",
+    "RelativePath": "UpdateSubCategories",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "subCategories",
+        "Type": "AadhakiloBackOfficeAPI.Entities.SubCategoriesRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Microsoft.AspNetCore.Http.HttpValidationProblemDetails",
+        "MediaTypes": [
+          "application/problem\u002Bjson"
+        ],
+        "StatusCode": 400
+      }
+    ]
+  },
+  {
+    "ContainingType": "AadhakiloBackOfficeAPI.EndPoint.AadhakiloEndPoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAadhakiloEndPoint\u003Eb__0_12",
+    "RelativePath": "UpdateSubCategoryDetails",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "AadhakiloBackOfficeAPI.Entities.SubCategoriesDetailsRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Microsoft.AspNetCore.Http.HttpValidationProblemDetails",
+        "MediaTypes": [
+          "application/problem\u002Bjson"
+        ],
+        "StatusCode": 400
+      }
+    ]
+  }
+]

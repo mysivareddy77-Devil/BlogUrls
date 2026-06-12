@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "lh6VR0gW3mjvQwa6IJ2F1q8akNelmzgFBmOl3eEUpik=",
+  "Source": "AadhakiloBackOfficeAPI",
+  "BasePath": "_content/AadhakiloBackOfficeAPI",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
